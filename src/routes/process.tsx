@@ -1,0 +1,80 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { PageHero, SiteLayout } from "@/components/SiteLayout";
+import { processSteps } from "@/data/site-data";
+
+export const Route = createFileRoute("/process")({
+  head: () => ({
+    meta: [
+      { title: "How We Work | Ultimate Graphics — Bengaluru" },
+      {
+        name: "description",
+        content:
+          "Our 4-stage signage and branding workflow: Discover, Design, Produce, and Install — from brief to built in Bengaluru.",
+      },
+    ],
+  }),
+  component: ProcessPage,
+});
+
+function ProcessPage() {
+  return (
+    <SiteLayout>
+      <PageHero
+        kickerLeft="05 / HOW WE WORK"
+        kickerRight="FROM BRIEF TO BUILT"
+        title={
+          <>
+            A CLEAR PROCESS.
+            <br />
+            <span className="gradient-text">A BETTER RESULT.</span>
+          </>
+        }
+        lead="We keep each stage practical and collaborative, so you always know what happens next, what we need from you, and what the finished work will deliver."
+      />
+
+      <section className="process-section">
+        <div className="section-kicker">
+          <span>04 STAGES</span>
+          <span>PREDICTABLE DELIVERY</span>
+        </div>
+
+        <div className="process-detail-list">
+          {processSteps.map((step) => (
+            <article className="process-detail-row" key={step.n}>
+              <div className="process-detail-left">
+                <span className="process-number">{step.n}</span>
+                <span className="process-rule" />
+                <h2>{step.title}</h2>
+                <p>{step.copy}</p>
+              </div>
+
+              <div className="process-detail-right">
+                <p className="process-detail-copy">{step.detail}</p>
+                <div className="process-io-grid">
+                  <div>
+                    <span>WHAT WE NEED</span>
+                    <p>{step.clientInput}</p>
+                  </div>
+                  <div>
+                    <span>WHAT YOU GET</span>
+                    <p>{step.output}</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="inner-cta-row">
+          <Link className="button button-dark" to="/contact">
+            Start stage 01 — Discover <ArrowUpRight size={15} />
+          </Link>
+          <Link className="underlined-link" to="/work">
+            View selected work <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}
