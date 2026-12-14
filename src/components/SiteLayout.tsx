@@ -2,9 +2,10 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import ugFooterLogo from "@/assets/ug-footer-logo.png";
-import ugHeaderLogo from "@/assets/ug-header-logo.png";
 import ugIcon from "@/assets/ug-icon.png";
 import { contactInfo, services } from "@/data/site-data";
+import { submitLeadFn } from "@/lib/admin-fns";
+import { useCmsData } from "@/lib/cms-context";
 
 const navItems = [
   { to: "/about" as const, label: "About" },
@@ -12,13 +13,22 @@ const navItems = [
   { to: "/work" as const, label: "Our work" },
   { to: "/capabilities" as const, label: "Capabilities" },
   { to: "/process" as const, label: "Process" },
+  { to: "/journal" as const, label: "Journal" },
 ];
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const pageRef = useRef<HTMLDivElement>(null);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -43,7 +53,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
     const targets = Array.from(
       pageRef.current.querySelectorAll<HTMLElement>(
-        ".intro-grid, .intro-stats > div, .project-card, .service-row, .service-detail-card, .capability-item, .capability-detail-card, .material-card, .process-step, .process-detail-row, .contact-quick-card, .contact-layout",
+        ".intro-grid, .intro-stats > div, .project-card, .service-row, .service-detail-card, .capability-item, .capability-detail-card, .material-card, .process-step, .process-detail-row, .contact-quick-card, .contact-layout, .journal-card",
       ),
     );
 
@@ -91,25 +101,24 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <main className="site-shell" id="top">
-      <div className="topline">
-        <span className="topline-brand">
-          <img src={ugIcon} alt="" width={16} height={16} />
-          BUILT FOR VISIBILITY. MADE TO LAST.
-        </span>
-        <span className="topline-right">
-          BENGALURU, INDIA <i />
-        </span>
-      </div>
-
-      <header className="site-header">
-        <Link
-          className="brand-lockup"
-          to="/"
-          aria-label="Ultimate Graphics home"
-          onClick={closeMenu}
-        >
-          <img src={ugHeaderLogo} alt="Ultimate Graphics" />
-        </Link>
+      <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+        <div className="brand-group">
+          <Link
+            className="brand-lockup"
+            to="/"
+            aria-label="Ultimate Graphics home"
+            onClick={closeMenu}
+          >
+            <span className="brand-icon-box">
+              <img src={ugIcon} alt="" width={42} height={42} />
+            </span>
+            <span className="brand-wordmark">ULTIMATE GRAPHICS®</span>
+          </Link>
+          <span className="brand-divider" aria-hidden="true" />
+          <span className="brand-tagline">
+            Premier <strong>signage &amp; fabrication</strong> studio
+          </span>
+        </div>
 
         <button
           type="button"
@@ -122,22 +131,28 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </button>
 
         <nav className="main-nav" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={pathname === item.to ? "nav-link is-active" : "nav-link"}
-              onClick={closeMenu}
-            >
-              {item.label}
-            </Link>
+          {navItems.map((item, idx) => (
+            <span className="nav-item-wrap" key={item.to}>
+              {idx > 0 ? (
+                <span className="nav-sep" aria-hidden="true">
+                  /
+                </span>
+              ) : null}
+              <Link
+                to={item.to}
+                className={pathname === item.to ? "nav-link is-active" : "nav-link"}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </Link>
+            </span>
           ))}
           <Link
             className={pathname === "/contact" ? "nav-contact is-active" : "nav-contact"}
             to="/contact"
             onClick={closeMenu}
           >
-            Start a project <ArrowUpRight size={15} />
+            START A PROJECT
           </Link>
         </nav>
       </header>
@@ -194,6 +209,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Link to="/services">What we do</Link>
           <Link to="/capabilities">Capabilities</Link>
           <Link to="/process">How we work</Link>
+          <Link to="/journal">Journal</Link>
           <Link to="/contact">Let's talk</Link>
         </div>
 
@@ -250,12 +266,16 @@ export function PageHero({ kickerLeft, kickerRight, title, lead }: PageHeroProps
 }
 
 export function EnquiryForm({ defaultService }: { defaultService?: string }) {
+  const cms = useCmsData();
+  const serviceOptions = cms.services.length > 0 ? cms.services : services;
   const [enquiry, setEnquiry] = useState({
     name: "",
-    service: defaultService ?? services[0]?.title ?? "Signage & LED Displays",
+    phone: "",
+    service: defaultService ?? serviceOptions[0]?.title ?? "Signage & LED Displays",
     details: "",
   });
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -276,30 +296,62 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
   }, []);
 
   const selectedServiceObj =
-    services.find((s) => s.title === enquiry.service) ?? services[0];
+    serviceOptions.find((s) => s.title === enquiry.service) ?? serviceOptions[0];
+
+  const [popupBlockedUrl, setPopupBlockedUrl] = useState<string | null>(null);
 
   const submitEnquiry = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const message = `Hello Ultimate Graphics, I would like to enquire about a project.\n\nName: ${enquiry.name}\nService: ${enquiry.service}\nProject details: ${enquiry.details}`;
-    window.open(
-      `https://wa.me/${contactInfo.whatsappNumber}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    const trimmedName = enquiry.name.trim().slice(0, 80);
+    const trimmedPhone = enquiry.phone.trim().slice(0, 30);
+    const trimmedDetails = enquiry.details.trim().slice(0, 1000);
+
+    void submitLeadFn({
+      data: {
+        name: trimmedName,
+        phone: trimmedPhone,
+        service: enquiry.service,
+        details: trimmedDetails,
+        source: typeof window !== "undefined" ? window.location.pathname : "/",
+      },
+    })
+      .then(() => setSavedNotice(true))
+      .catch(() => {});
+
+    const message = `Hello Ultimate Graphics, I would like to enquire about a project.\n\nName: ${trimmedName}${trimmedPhone ? `\nPhone: ${trimmedPhone}` : ""}\nService: ${enquiry.service}\nProject details: ${trimmedDetails}`;
+    const url = `https://wa.me/${cms.contact.whatsappNumber || contactInfo.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    setPopupBlockedUrl(win ? null : url);
   };
 
   return (
     <form className="enquiry-form" onSubmit={submitEnquiry}>
-      <span>PROJECT ENQUIRY</span>
-      <label>
-        Your name
-        <input
-          required
-          value={enquiry.name}
-          onChange={(event) => setEnquiry((v) => ({ ...v, name: event.target.value }))}
-          placeholder="Enter your name"
-        />
-      </label>
+      <div className="enquiry-form-head">
+        <span>PROJECT BRIEF</span>
+        <span>BENGALURU STUDIO</span>
+      </div>
+      <div className="enquiry-row-2">
+        <label>
+          Name
+          <input
+            required
+            maxLength={80}
+            value={enquiry.name}
+            onChange={(event) => setEnquiry((v) => ({ ...v, name: event.target.value }))}
+            placeholder="Your full name"
+          />
+        </label>
+        <label>
+          Phone / WhatsApp
+          <input
+            type="tel"
+            maxLength={30}
+            value={enquiry.phone}
+            onChange={(event) => setEnquiry((v) => ({ ...v, phone: event.target.value }))}
+            placeholder="98450 00000"
+          />
+        </label>
+      </div>
       <div className="enquiry-field">
         <span className="enquiry-field-label">What do you need?</span>
         <div className="service-dropdown" ref={dropdownRef} data-open={dropdownOpen}>
@@ -321,15 +373,18 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
 
           {dropdownOpen ? (
             <ul className="service-dropdown-menu" role="listbox" aria-label="Select a service">
-              {services.map((service) => {
-                const Icon = service.icon;
+              {serviceOptions.map((service) => {
+                const iconMatch = services.find((s) => s.n === service.n);
+                const Icon = iconMatch?.icon;
                 const isSelected = enquiry.service === service.title;
                 return (
                   <li key={service.n} role="option" aria-selected={isSelected}>
                     <button
                       type="button"
                       className={
-                        isSelected ? "service-dropdown-option is-selected" : "service-dropdown-option"
+                        isSelected
+                          ? "service-dropdown-option is-selected"
+                          : "service-dropdown-option"
                       }
                       onClick={() => {
                         setEnquiry((v) => ({ ...v, service: service.title }));
@@ -338,7 +393,7 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
                     >
                       <span className="service-dropdown-opt-left">
                         <span className="service-dropdown-num">{service.n}</span>
-                        <Icon size={14} strokeWidth={1.6} />
+                        {Icon ? <Icon size={14} strokeWidth={1.6} /> : null}
                         <span>{service.title}</span>
                       </span>
                       {isSelected ? <Check size={14} className="service-dropdown-check" /> : null}
@@ -355,14 +410,31 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
         <textarea
           required
           rows={3}
+          maxLength={1000}
           value={enquiry.details}
           onChange={(event) => setEnquiry((v) => ({ ...v, details: event.target.value }))}
           placeholder="Size, location, timeline or anything we should know"
         />
       </label>
       <button type="submit" className="button button-light enquiry-submit">
-        Send enquiry on WhatsApp <ArrowUpRight size={15} />
+        <span>Send enquiry on WhatsApp</span>
+        <ArrowUpRight size={15} />
       </button>
+      {savedNotice ? (
+        <span className="enquiry-saved-note">
+          Enquiry saved to our team &amp; opening WhatsApp.
+        </span>
+      ) : null}
+      {popupBlockedUrl ? (
+        <a
+          className="underlined-link"
+          href={popupBlockedUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Tap here to open WhatsApp <ArrowUpRight size={14} />
+        </a>
+      ) : null}
     </form>
   );
 }

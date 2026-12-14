@@ -1,16 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  Check,
-  Clock,
-  Copy,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { ArrowUpRight, Check, Clock, Copy, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { EnquiryForm, PageHero, SiteLayout } from "@/components/SiteLayout";
-import { contactInfo, services } from "@/data/site-data";
+import { useCmsData } from "@/lib/cms-context";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -21,7 +13,9 @@ export const Route = createFileRoute("/contact")({
         content:
           "Start a signage, printing, vehicle branding, or fabrication project with Ultimate Graphics in Bengaluru. Call 080500 93019 or enquire on WhatsApp.",
       },
+      { property: "og:url", content: "https://ultimate-graphics.netlify.app/contact" },
     ],
+    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/contact" }],
   }),
   component: ContactPage,
 });
@@ -45,14 +39,15 @@ const quoteChecklist = [
 ];
 
 function ContactPage() {
+  const { contact, services } = useCmsData();
   const [selectedService, setSelectedService] = useState(services[0]?.title ?? "");
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"address" | "phone" | null>(null);
 
-  const copyAddress = async () => {
+  const copyText = async (text: string, kind: "address" | "phone") => {
     try {
-      await navigator.clipboard.writeText(contactInfo.address);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(text);
+      setCopied(kind);
+      window.setTimeout(() => setCopied(null), 2200);
     } catch {
       // Clipboard API unavailable in restricted contexts
     }
@@ -75,36 +70,36 @@ function ContactPage() {
 
       <section className="contact-section contact-page-section">
         <div className="contact-quick-grid">
-          <a className="contact-quick-card" href={`tel:${contactInfo.phone}`}>
+          <a className="contact-quick-card" href={`tel:${contact.phone}`}>
             <div className="contact-quick-top">
               <span>01 / DIRECT CALL</span>
-              <Phone size={18} />
+              <Phone size={16} />
             </div>
-            <strong>{contactInfo.phoneDisplay}</strong>
-            <p>Speak directly with our workshop team for quick guidance.</p>
+            <strong>{contact.phoneDisplay}</strong>
+            <p>Workshop desk · Mon – Sat, 9:30 AM – 7:30 PM</p>
           </a>
 
           <a
             className="contact-quick-card"
-            href={`https://wa.me/${contactInfo.whatsappNumber}`}
+            href={`https://wa.me/${contact.whatsappNumber}`}
             target="_blank"
             rel="noreferrer"
           >
             <div className="contact-quick-top">
               <span>02 / WHATSAPP</span>
-              <MessageCircle size={18} />
+              <MessageCircle size={16} />
             </div>
-            <strong>Instant Project Chat</strong>
-            <p>Send site photos, logos, or rough sizes on WhatsApp.</p>
+            <strong>Message on WhatsApp</strong>
+            <p>Share site photos, rough sizes, or logo files.</p>
           </a>
 
           <div className="contact-quick-card">
             <div className="contact-quick-top">
-              <span>03 / STUDIO HOURS</span>
-              <Clock size={18} />
+              <span>03 / WORKSHOP</span>
+              <Clock size={16} />
             </div>
-            <strong>Mon – Sat · 9:30 AM – 7:30 PM</strong>
-            <p>Site measurements &amp; installations scheduled across Bengaluru.</p>
+            <strong>JP Nagar 9th Phase</strong>
+            <p>Site visits &amp; installations across Bengaluru.</p>
           </div>
         </div>
 
@@ -118,9 +113,7 @@ function ContactPage() {
                     key={service.n}
                     type="button"
                     className={
-                      selectedService === service.title
-                        ? "filter-pill is-active"
-                        : "filter-pill"
+                      selectedService === service.title ? "filter-pill is-active" : "filter-pill"
                     }
                     onClick={() => setSelectedService(service.title)}
                   >
@@ -136,18 +129,22 @@ function ContactPage() {
           <div className="contact-details">
             <div className="contact-detail">
               <span>VISIT OUR WORKSHOP</span>
-              <p>{contactInfo.address}</p>
+              <p>{contact.address}</p>
               <div className="contact-detail-actions">
                 <a
                   className="directions-link"
-                  href={contactInfo.directions}
+                  href={contact.directions}
                   target="_blank"
                   rel="noreferrer"
                 >
                   Get directions <ArrowUpRight size={15} />
                 </a>
-                <button type="button" className="copy-address-btn" onClick={copyAddress}>
-                  {copied ? (
+                <button
+                  type="button"
+                  className="copy-address-btn"
+                  onClick={() => copyText(contact.address, "address")}
+                >
+                  {copied === "address" ? (
                     <>
                       <Check size={13} /> Address copied
                     </>
@@ -161,13 +158,33 @@ function ContactPage() {
             </div>
 
             <div className="contact-detail">
-              <span>SERVICE COVERAGE &amp; COORDINATES</span>
+              <span>DIRECT LINE &amp; COVERAGE</span>
               <p>
-                JP Nagar 9th Phase &amp; across Bengaluru, Karnataka
+                {contact.shortLocation}
                 <br />
                 <MapPin size={13} style={{ display: "inline", marginRight: 6 }} />
-                {contactInfo.coordinates}
+                {contact.coordinates}
               </p>
+              <div className="contact-detail-actions">
+                <a className="directions-link" href={`tel:${contact.phone}`}>
+                  Call {contact.phoneDisplay} <ArrowUpRight size={15} />
+                </a>
+                <button
+                  type="button"
+                  className="copy-address-btn"
+                  onClick={() => copyText(contact.phoneDisplay, "phone")}
+                >
+                  {copied === "phone" ? (
+                    <>
+                      <Check size={13} /> Number copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} /> Copy number
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             <div className="contact-map-frame">

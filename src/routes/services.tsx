@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
-import { contactInfo, services } from "@/data/site-data";
+import { services as defaultServices } from "@/data/site-data";
+import { useCmsData } from "@/lib/cms-context";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -12,12 +13,15 @@ export const Route = createFileRoute("/services")({
         content:
           "Explore 8 specialized signage, LED display, vehicle branding, flex/vinyl printing, CNC/laser-cut and outdoor advertising services.",
       },
+      { property: "og:url", content: "https://ultimate-graphics.netlify.app/services" },
     ],
+    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/services" }],
   }),
   component: ServicesPage,
 });
 
 function ServicesPage() {
+  const { services, contact } = useCmsData();
   return (
     <SiteLayout>
       <PageHero
@@ -41,45 +45,39 @@ function ServicesPage() {
 
         <div className="services-detail-grid">
           {services.map((service) => {
-            const Icon = service.icon;
+            const Icon = defaultServices.find((s) => s.n === service.n)?.icon ?? ArrowUpRight;
             return (
               <article className="service-detail-card" key={service.n}>
-                <div className="service-detail-top">
-                  <span className="service-num">{service.n}</span>
-                  <div className="service-icon">
-                    <Icon size={21} strokeWidth={1.45} />
+                <div className="service-card-media">
+                  <img src={service.image} alt={service.imageAlt} loading="lazy" />
+                  <span className="service-card-num">{service.n}</span>
+                  <div className="service-card-icon">
+                    <Icon size={18} strokeWidth={1.5} />
                   </div>
                 </div>
 
-                <h3>{service.title}</h3>
-                <p className="service-detail-lead">{service.longDesc}</p>
+                <div className="service-detail-body">
+                  <h3>{service.title}</h3>
+                  <p className="service-detail-lead">{service.desc}</p>
 
-                <div className="service-deliverables">
-                  <span>WHAT WE PRODUCE</span>
-                  <ul>
-                    {service.deliverables.map((item) => (
-                      <li key={item}>{item}</li>
+                  <div className="service-tags">
+                    {service.deliverables.slice(0, 3).map((item) => (
+                      <span key={item}>{item}</span>
                     ))}
-                  </ul>
-                </div>
+                  </div>
 
-                <div className="service-tags">
-                  {service.applications.map((app) => (
-                    <span key={app}>{app}</span>
-                  ))}
-                </div>
-
-                <div className="service-detail-footer">
-                  <Link className="underlined-link" to="/contact">
-                    Enquire about this service <ArrowUpRight size={14} />
-                  </Link>
-                  <a
-                    href={`tel:${contactInfo.phone}`}
-                    className="service-link"
-                    aria-label={`Call about ${service.title}`}
-                  >
-                    <ArrowUpRight size={17} />
-                  </a>
+                  <div className="service-detail-footer">
+                    <Link className="underlined-link" to="/contact">
+                      Enquire about this service <ArrowUpRight size={14} />
+                    </Link>
+                    <a
+                      href={`tel:${contact.phone}`}
+                      className="service-link"
+                      aria-label={`Call about ${service.title}`}
+                    >
+                      <ArrowUpRight size={17} />
+                    </a>
+                  </div>
                 </div>
               </article>
             );

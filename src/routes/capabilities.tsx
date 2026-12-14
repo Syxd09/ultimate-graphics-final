@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
-import { capabilities } from "@/data/site-data";
+import { capabilities as defaultCapabilities } from "@/data/site-data";
+import { useCmsData } from "@/lib/cms-context";
 
 export const Route = createFileRoute("/capabilities")({
   head: () => ({
@@ -12,7 +13,9 @@ export const Route = createFileRoute("/capabilities")({
         content:
           "In-house print & graphics, CNC & laser fabrication, LED illumination engineering, and on-site installation across Bengaluru.",
       },
+      { property: "og:url", content: "https://ultimate-graphics.netlify.app/capabilities" },
     ],
+    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/capabilities" }],
   }),
   component: CapabilitiesPage,
 });
@@ -27,6 +30,7 @@ const materialMatrix = [
 ];
 
 function CapabilitiesPage() {
+  const { capabilities } = useCmsData();
   return (
     <SiteLayout>
       <PageHero
@@ -50,22 +54,28 @@ function CapabilitiesPage() {
 
         <div className="capabilities-detail-grid">
           {capabilities.map((cap) => {
-            const Icon = cap.icon;
+            const def = defaultCapabilities.find((c) => c.n === cap.n);
+            const Icon = def?.icon ?? ArrowUpRight;
+            const imgSrc = cap.image || def?.image || "";
+            const imgAlt = cap.imageAlt || def?.imageAlt || cap.title;
             return (
               <article className="capability-detail-card" key={cap.n}>
-                <div className="service-detail-top">
-                  <span className="service-num">{cap.n}</span>
-                  <div className="service-icon">
-                    <Icon size={21} strokeWidth={1.45} />
+                <div className="service-card-media">
+                  <img src={imgSrc} alt={imgAlt} loading="lazy" />
+                  <span className="service-card-num">{cap.n}</span>
+                  <div className="service-card-icon">
+                    <Icon size={18} strokeWidth={1.5} />
                   </div>
                 </div>
-                <h3>{cap.title}</h3>
-                <p>{cap.longDesc}</p>
-                <ul className="capability-spec-list">
-                  {cap.specs.map((spec) => (
-                    <li key={spec}>{spec}</li>
-                  ))}
-                </ul>
+                <div className="service-detail-body">
+                  <h3>{cap.title}</h3>
+                  <p>{cap.longDesc}</p>
+                  <ul className="capability-spec-list">
+                    {cap.specs.map((spec) => (
+                      <li key={spec}>{spec}</li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             );
           })}

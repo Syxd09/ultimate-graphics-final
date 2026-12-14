@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
-import { projects } from "@/data/site-data";
+import { useCmsData } from "@/lib/cms-context";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
@@ -13,14 +13,16 @@ export const Route = createFileRoute("/work")({
         content:
           "Explore visual directions across vehicle branding, dimensional signage, and illuminated LED displays by Ultimate Graphics.",
       },
+      { property: "og:url", content: "https://ultimate-graphics.netlify.app/work" },
     ],
+    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/work" }],
   }),
   component: WorkPage,
 });
 
-const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
-
 function WorkPage() {
+  const { projects } = useCmsData();
+  const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
   const [activeCategory, setActiveCategory] = useState("All");
 
   const filteredProjects =
@@ -40,7 +42,7 @@ function WorkPage() {
             <span className="gradient-text">NOTICED.</span>
           </>
         }
-        lead="Every project has its own context, material and purpose. These showcase slots represent our core visual directions and will be updated with completed Ultimate Graphics project photography."
+        lead="Every project has its own context, material, and purpose—from commercial fleet wraps and architectural 3D lettering to illuminated night signage built in our Bengaluru workshop."
       />
 
       <section className="work-section">
@@ -64,9 +66,6 @@ function WorkPage() {
             <article className="project-card work-detail-card" key={project.id}>
               <div className="project-image">
                 <img src={project.image} alt={project.alt} loading="lazy" />
-                {project.placeholder ? (
-                  <span className="project-placeholder">IMAGE PLACEHOLDER</span>
-                ) : null}
                 <span className="project-index">0{index + 1}</span>
                 <Link
                   to="/contact"

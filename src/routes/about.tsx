@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
-import { companyValues, contactInfo } from "@/data/site-data";
+import { useCmsData } from "@/lib/cms-context";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -12,12 +12,15 @@ export const Route = createFileRoute("/about")({
         content:
           "16+ years of hands-on signage, printing, branding and fabrication expertise in JP Nagar 9th Phase, Bengaluru.",
       },
+      { property: "og:url", content: "https://ultimate-graphics.netlify.app/about" },
     ],
+    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/about" }],
   }),
   component: AboutPage,
 });
 
 function AboutPage() {
+  const { about, companyValues, contact } = useCmsData();
   return (
     <SiteLayout>
       <PageHero
@@ -30,7 +33,7 @@ function AboutPage() {
             BRAND <span className="gradient-text">VISIBLE.</span>
           </>
         }
-        lead="A sign is more than a name on a wall. It is the first hello, the landmark people remember and the impression your business leaves behind."
+        lead={about.heroLead}
       />
 
       <section className="intro-section">
@@ -40,24 +43,12 @@ function AboutPage() {
         </div>
 
         <div className="intro-grid">
-          <h2>
-            Hands-on craft,
-            <br />
-            <em>built to endure.</em>
-          </h2>
+          <h2>{about.storyHeading}</h2>
           <div className="intro-copy">
-            <p className="intro-lead">
-              At Ultimate Graphics, we bring 16 years of hands-on experience to signage, printing,
-              branding and fabrication.
-            </p>
-            <p>
-              Operating from JP Nagar 9th Phase in Bengaluru, we work directly with business owners,
-              architects, retail teams, and institutions. From the first site measurement to
-              large-format printing, CNC routing, LED wiring, and final installation, we keep every
-              detail under one coordinated roof.
-            </p>
+            <p className="intro-lead">{about.storyLead}</p>
+            <p>{about.storyBody}</p>
             <Link className="underlined-link" to="/services">
-              Explore our 08 services <ArrowUpRight size={15} />
+              Explore our {about.servicesStat} services <ArrowUpRight size={15} />
             </Link>
           </div>
         </div>
@@ -65,16 +56,17 @@ function AboutPage() {
         <div className="intro-stats">
           <div>
             <strong>
-              16<span>+</span>
+              {about.yearsStat}
+              <span>+</span>
             </strong>
             <small>YEARS OF EXPERIENCE</small>
           </div>
           <div>
-            <strong>08</strong>
+            <strong>{about.servicesStat}</strong>
             <small>SERVICE CATEGORIES</small>
           </div>
           <div>
-            <strong>01</strong>
+            <strong>{about.focusStat}</strong>
             <small>FOCUS — YOUR VISIBILITY</small>
           </div>
           <p>
@@ -122,7 +114,7 @@ function AboutPage() {
       <section className="process-section">
         <div className="section-kicker">
           <span>WORKSHOP &amp; LOCATION</span>
-          <span>{contactInfo.coordinates}</span>
+          <span>{contact.coordinates}</span>
         </div>
         <div className="process-head">
           <h2>
@@ -131,20 +123,15 @@ function AboutPage() {
             <em>JP Nagar 9th Phase.</em>
           </h2>
           <p>
-            Visit our Bengaluru studio to inspect material samples, acrylic finishes, LED
-            brightness options, and vinyl swatches in person.
+            Visit our Bengaluru studio to inspect material samples, acrylic finishes, LED brightness
+            options, and vinyl swatches in person.
           </p>
         </div>
         <div className="inner-cta-row">
           <Link className="button button-dark" to="/contact">
             Start a project <ArrowUpRight size={15} />
           </Link>
-          <a
-            className="underlined-link"
-            href={contactInfo.directions}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="underlined-link" href={contact.directions} target="_blank" rel="noreferrer">
             Get workshop directions <ArrowUpRight size={15} />
           </a>
         </div>

@@ -36,9 +36,6 @@ export function CustomCursor() {
 
     const resolveMode = (target: EventTarget | null): CursorMode => {
       if (!(target instanceof Element)) return "default";
-      if (target.closest("input, textarea, select, [contenteditable='true']")) {
-        return "hidden";
-      }
       if (target.closest(".project-card, [data-cursor='view']")) {
         return "view";
       }
@@ -80,8 +77,8 @@ export function CustomCursor() {
     };
 
     const tick = () => {
-      ringX += (targetX - ringX) * 0.2;
-      ringY += (targetY - ringY) * 0.2;
+      ringX += (targetX - ringX) * 0.16;
+      ringY += (targetY - ringY) * 0.16;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }

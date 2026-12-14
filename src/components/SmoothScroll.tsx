@@ -18,7 +18,7 @@ export function SmoothScroll() {
 
     const step = () => {
       const diff = targetY - currentY;
-      if (Math.abs(diff) < 0.5) {
+      if (Math.abs(diff) < 0.25) {
         currentY = targetY;
         window.scrollTo(0, currentY);
         isAnimating = false;
@@ -26,7 +26,7 @@ export function SmoothScroll() {
         return;
       }
 
-      currentY += diff * 0.12;
+      currentY += diff * 0.095;
       window.scrollTo(0, currentY);
       rafId = window.requestAnimationFrame(step);
     };
@@ -35,7 +35,8 @@ export function SmoothScroll() {
       if (event.ctrlKey || event.metaKey) return;
 
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest("textarea, select, .service-dropdown-menu, [data-native-scroll='true']")) return;
+      if (target?.closest("textarea, select, .service-dropdown-menu, [data-native-scroll='true']"))
+        return;
 
       event.preventDefault();
 
@@ -44,7 +45,8 @@ export function SmoothScroll() {
         targetY = window.scrollY;
       }
 
-      const multiplier = event.deltaMode === 1 ? 36 : event.deltaMode === 2 ? window.innerHeight : 1;
+      const multiplier =
+        event.deltaMode === 1 ? 36 : event.deltaMode === 2 ? window.innerHeight : 1;
       targetY = clamp(targetY + event.deltaY * multiplier);
 
       if (!isAnimating) {

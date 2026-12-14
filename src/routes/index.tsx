@@ -1,8 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Phone } from "lucide-react";
-import heroImage from "@/assets/ultimate-graphics-hero.jpg";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import ugIcon from "@/assets/ug-icon.png";
 import { EnquiryForm, SiteLayout } from "@/components/SiteLayout";
-import { capabilities, contactInfo, processSteps, projects, services } from "@/data/site-data";
+import { capabilities as defaultCapabilities, services as defaultServices } from "@/data/site-data";
+import { useCmsData } from "@/lib/cms-context";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,57 +28,139 @@ export const Route = createFileRoute("/")({
           "Signage, printing, branding and fabrication in Bengaluru. 16 years of hands-on experience.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://ultimate-graphics.netlify.app/" },
+      { property: "og:image", content: "https://ultimate-graphics.netlify.app/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://ultimate-graphics.netlify.app/og-image.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/" }],
   }),
   component: HomePage,
 });
 
 function HomePage() {
+  const cms = useCmsData();
+  const { hero, about, contact, projects, services, capabilities, processSteps } = cms;
+  const [localTime, setLocalTime] = useState("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      const now = new Date();
+      setLocalTime(
+        now.toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }),
+      );
+    };
+    updateClock();
+    const timer = window.setInterval(updateClock, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <SiteLayout>
-      <section className="hero" aria-labelledby="hero-title">
-        <img
-          className="hero-image"
-          src={heroImage}
-          alt="Signage and illuminated display visual"
-          width={1600}
-          height={1104}
-          fetchPriority="high"
+      <section className="hero hero-studio" aria-labelledby="hero-title">
+        <video
+          className="hero-video"
+          src="/assets/ug-background-video.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/og-image.jpg"
         />
         <div className="hero-overlay" />
         <div className="hero-grain" />
-        <div className="hero-content">
-          <p className="eyebrow">
-            <span className="eyebrow-line" /> SIGNAGE / PRINTING / BRANDING / FABRICATION
-          </p>
-          <h1 id="hero-title">
-            WE TURN IDEAS
-            <br />
-            INTO <span className="gradient-text">VISUAL IMPACT.</span>
-          </h1>
-          <div className="hero-bottom">
-            <p>
-              From illuminated signage and vehicle branding to large-format printing and custom
-              fabrication, we create visual solutions that make brands impossible to ignore.
-            </p>
-            <div className="hero-actions">
-              <Link className="button button-light" to="/work">
-                Explore our work <ArrowDown size={15} />
-              </Link>
-              <Link className="text-link" to="/contact">
-                Start a project <ArrowUpRight size={15} />
-              </Link>
+
+        <div className="hero-frame">
+          <span className="frame-line top" aria-hidden="true" />
+          <span className="frame-line bottom" aria-hidden="true" />
+          <span className="frame-line left" aria-hidden="true" />
+          <span className="frame-line right" aria-hidden="true" />
+          <div className="hero-frame-blur" aria-hidden="true" />
+          <span className="hero-frame-noise" aria-hidden="true" />
+          <span className="hero-corner tl" aria-hidden="true" />
+          <span className="hero-corner tr" aria-hidden="true" />
+          <span className="hero-corner bl" aria-hidden="true" />
+          <span className="hero-corner br" aria-hidden="true" />
+
+          <div className="hero-frame-inner">
+            <p className="hero-frame-kicker">{hero.kicker}</p>
+            <div className="hero-frame-title">
+              <h1 id="hero-title">{hero.title}</h1>
+              <span className="hero-frame-subtitle">{hero.subtitle}</span>
+            </div>
+
+            <div className="hero-frame-mid">
+              <p className="hero-frame-manifesto">
+                {hero.manifestoLead} <strong>{hero.manifestoBold1}</strong> {hero.manifestoMid}{" "}
+                <strong>{hero.manifestoBold2}</strong>
+              </p>
+
+              <div className="hero-founder">
+                <div className="hero-founder-avatar">
+                  <img src={ugIcon} alt="Ultimate Graphics" width={36} height={36} />
+                </div>
+                <div>
+                  <strong>{hero.founderName}</strong>
+                  <span>{hero.founderRole}</span>
+                </div>
+              </div>
+            </div>
+
+            <svg className="hero-signature" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+              <path
+                d="M18 92 C32 48, 52 16, 62 42 C68 58, 42 86, 66 76 C84 68, 96 42, 108 32 C102 58, 94 78, 114 68 C128 60, 138 38, 152 24 C144 52, 136 74, 158 64 C172 56, 184 44, 198 46 C188 64, 212 68, 228 50 C244 32, 266 10, 274 26 C282 44, 250 104, 232 108 C218 111, 224 88, 254 74 C284 60, 326 64, 368 62 C388 61, 404 64, 396 76"
+                stroke="#ff4f1f"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <div className="hero-frame-disciplines">
+              <span>{hero.disciplines[0]}</span>
+              <i>/</i>
+              <span>{hero.disciplines[1]}</span>
+              <i>/</i>
+              <span>{hero.disciplines[2]}</span>
             </div>
           </div>
         </div>
-        <div className="hero-side-note">
-          <span>16 YEARS OF EXPERIENCE</span>
-          <span>{contactInfo.coordinates}</span>
-        </div>
-        <div className="hero-scroll">
-          <span>SCROLL TO EXPLORE</span>
-          <span className="scroll-line" />
+
+        <div className="hero-hud">
+          <div className="hero-hud-slots">
+            <span>{hero.locationLeft}</span>
+            <span className="hero-hud-sep" aria-hidden="true">
+              ·
+            </span>
+            <strong>{hero.locationRight}</strong>
+          </div>
+
+          <a className="hero-hud-cue" href="#about">
+            <span>SCROLL</span>
+            <span className="scroll-line" />
+          </a>
+
+          <div className="hero-hud-right">
+            <div className="hero-hud-badge">
+              <img src={ugIcon} alt="" width={24} height={24} />
+              <div>
+                <strong>{hero.badgeTitle}</strong>
+                <span>{hero.badgeSubtitle}</span>
+              </div>
+            </div>
+            <div className="hero-hud-time">
+              <span>LOCAL TIME:</span>
+              <strong>{localTime || "BENGALURU, IST"}</strong>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -91,15 +176,8 @@ function HomePage() {
             brand <em>visible.</em>
           </h2>
           <div className="intro-copy">
-            <p className="intro-lead">
-              A sign is more than a name on a wall. It is the first hello, the landmark people
-              remember and the impression your business leaves behind.
-            </p>
-            <p>
-              At Ultimate Graphics, we bring 16 years of hands-on experience to signage, printing,
-              branding and fabrication. From the first conversation to production and installation,
-              we help turn ideas into clear, confident visual communication.
-            </p>
+            <p className="intro-lead">{about.storyLead}</p>
+            <p>{about.storyBody}</p>
             <Link className="underlined-link" to="/about">
               More about who we are <ArrowUpRight size={15} />
             </Link>
@@ -108,16 +186,17 @@ function HomePage() {
         <div className="intro-stats">
           <div>
             <strong>
-              16<span>+</span>
+              {about.yearsStat}
+              <span>+</span>
             </strong>
             <small>YEARS OF EXPERIENCE</small>
           </div>
           <div>
-            <strong>08</strong>
+            <strong>{about.servicesStat}</strong>
             <small>SERVICE CATEGORIES</small>
           </div>
           <div>
-            <strong>01</strong>
+            <strong>{about.focusStat}</strong>
             <small>FOCUS — YOUR VISIBILITY</small>
           </div>
           <p>
@@ -143,9 +222,8 @@ function HomePage() {
           </div>
           <div className="section-head-side">
             <p>
-              Every project has its own context, material and purpose. These image slots are
-              temporary visual placeholders and will be replaced with actual Ultimate Graphics
-              project photography.
+              Every sign, wrap, and display is built around its site, viewing distance, and
+              materials—designed to stay sharp in real Bengaluru weather.
             </p>
             <Link className="text-link" to="/work">
               View all selected work <ArrowUpRight size={15} />
@@ -158,7 +236,6 @@ function HomePage() {
               <Link to="/work" className="project-image-link">
                 <div className="project-image">
                   <img src={project.image} alt={project.alt} loading="lazy" />
-                  <span className="project-placeholder">IMAGE PLACEHOLDER</span>
                   <span className="project-index">0{i + 1}</span>
                   <span className="project-open">
                     <ArrowUpRight size={19} />
@@ -200,7 +277,7 @@ function HomePage() {
         </div>
         <div className="services-list">
           {services.map((service) => {
-            const Icon = service.icon;
+            const Icon = defaultServices.find((s) => s.n === service.n)?.icon ?? ArrowUpRight;
             return (
               <article className="service-row" key={service.n}>
                 <span className="service-num">{service.n}</span>
@@ -246,7 +323,7 @@ function HomePage() {
         </div>
         <div className="capability-stack">
           {capabilities.map((cap) => {
-            const Icon = cap.icon;
+            const Icon = defaultCapabilities.find((c) => c.n === cap.n)?.icon ?? ArrowUpRight;
             return (
               <div className="capability-item" key={cap.n}>
                 <span>{cap.n}</span>
@@ -274,8 +351,8 @@ function HomePage() {
           </h2>
           <div className="section-head-side">
             <p>
-              We keep each stage practical and collaborative, so you know what happens next and
-              what the finished work needs to deliver.
+              We keep each stage practical and collaborative, so you know what happens next and what
+              the finished work needs to deliver.
             </p>
             <Link className="underlined-link" to="/process">
               See full process <ArrowUpRight size={15} />
@@ -316,7 +393,7 @@ function HomePage() {
               fabrication solution.
             </p>
             <div className="hero-actions">
-              <a className="button button-light contact-call" href={`tel:${contactInfo.phone}`}>
+              <a className="button button-light contact-call" href={`tel:${contact.phone}`}>
                 Call Ultimate Graphics <Phone size={16} />
               </a>
               <Link className="text-link" to="/contact">
@@ -328,16 +405,16 @@ function HomePage() {
             <EnquiryForm />
             <div className="contact-detail">
               <span>CALL US</span>
-              <a href={`tel:${contactInfo.phone}`}>
-                {contactInfo.phoneDisplay} <ArrowUpRight size={15} />
+              <a href={`tel:${contact.phone}`}>
+                {contact.phoneDisplay} <ArrowUpRight size={15} />
               </a>
             </div>
             <div className="contact-detail">
               <span>VISIT US</span>
-              <p>{contactInfo.address}</p>
+              <p>{contact.address}</p>
               <a
                 className="directions-link"
-                href={contactInfo.directions}
+                href={contact.directions}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -346,11 +423,7 @@ function HomePage() {
             </div>
             <div className="contact-detail">
               <span>BASED IN</span>
-              <p>
-                JP Nagar 9th Phase, Bengaluru
-                <br />
-                Karnataka, India
-              </p>
+              <p>{contact.shortLocation}</p>
             </div>
           </div>
         </div>

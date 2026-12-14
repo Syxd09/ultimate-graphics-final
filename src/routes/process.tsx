@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
-import { processSteps } from "@/data/site-data";
+import { useCmsData } from "@/lib/cms-context";
 
 export const Route = createFileRoute("/process")({
   head: () => ({
@@ -12,12 +12,15 @@ export const Route = createFileRoute("/process")({
         content:
           "Our 4-stage signage and branding workflow: Discover, Design, Produce, and Install — from brief to built in Bengaluru.",
       },
+      { property: "og:url", content: "https://ultimate-graphics.netlify.app/process" },
     ],
+    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/process" }],
   }),
   component: ProcessPage,
 });
 
 function ProcessPage() {
+  const { processSteps } = useCmsData();
   return (
     <SiteLayout>
       <PageHero

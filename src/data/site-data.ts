@@ -11,6 +11,11 @@ import {
 } from "lucide-react";
 import dimensionalImage from "@/assets/dimensional-sign-project.jpg";
 import neonImage from "@/assets/neon-sign-project.jpg";
+import serviceBillboardImage from "@/assets/service-billboard-outdoor.jpg";
+import serviceCncLaserImage from "@/assets/service-cnc-laser.jpg";
+import serviceDecalsImage from "@/assets/service-decals-displays.jpg";
+import serviceFlexImage from "@/assets/service-flex-printing.jpg";
+import serviceVinylImage from "@/assets/service-vinyl-printing.jpg";
 import vehicleImage from "@/assets/vehicle-branding-project.jpg";
 
 export const contactInfo = {
@@ -31,6 +36,8 @@ export interface ServiceItem {
   title: string;
   desc: string;
   longDesc: string;
+  image: string;
+  imageAlt: string;
   items: string;
   deliverables: string[];
   applications: string[];
@@ -45,6 +52,8 @@ export const services: ServiceItem[] = [
     desc: "Make your location easier to find and harder to forget with illuminated signs, channel letters, cabinet signs, neon and digital displays.",
     longDesc:
       "We engineer illuminated signage built for Bengaluru's weather and high-traffic streets. From front-lit and halo-lit 3D channel letters to sleek acrylic neon and modular LED cabinets, every sign is wired for uniform brightness and long service life.",
+    image: neonImage,
+    imageAlt: "Illuminated LED channel letters and neon signage crafted by Ultimate Graphics",
     items: "Channel letters · Cabinet signs · Neon · Digital · Directional",
     deliverables: [
       "3D acrylic & stainless-steel channel letters",
@@ -62,6 +71,8 @@ export const services: ServiceItem[] = [
     desc: "Turn everyday journeys into moving brand visibility with vehicle graphics, custom stickers and branded wraps.",
     longDesc:
       "Your fleet travels across the city every day. We design, print, laminate, and apply weather-resistant vehicle wraps and cut-vinyl graphics that hug body contours cleanly without peeling or fading under harsh sun and monsoon rain.",
+    image: vehicleImage,
+    imageAlt: "Commercial van wrapped in full-color branded vinyl graphics",
     items: "Vehicle wraps · Stickering · Fleet graphics · Custom decals",
     deliverables: [
       "Full & partial commercial vehicle wraps",
@@ -79,6 +90,8 @@ export const services: ServiceItem[] = [
     desc: "Large-format printed graphics for promotions, storefronts, events and outdoor communication.",
     longDesc:
       "High-resolution large-format printing on star flex, backlit flex, and blackout media. Ideal for bold street-level visibility, seasonal campaigns, retail launches, and sturdy outdoor banners finished with reinforced eyelets and framing.",
+    image: serviceFlexImage,
+    imageAlt: "Wide-format industrial flex printer producing vibrant commercial banners",
     items: "Flex banners · Large-format graphics · Promotional displays",
     deliverables: [
       "Frontlit & backlit star flex banners",
@@ -96,6 +109,8 @@ export const services: ServiceItem[] = [
     desc: "Crisp, versatile graphics for windows, walls, surfaces and branded environments.",
     longDesc:
       "From frosted glass privacy films in modern offices to vibrant full-wall murals and laminated floor decals, our vinyl solutions transform plain surfaces into cohesive brand environments with clean edges and bubble-free application.",
+    image: serviceVinylImage,
+    imageAlt: "Frosted glass office partition with precision-cut vinyl branding graphics",
     items: "Vinyl graphics · Glass frosting · Plotting · Stickers",
     deliverables: [
       "Etched & frosted glass office films",
@@ -113,6 +128,8 @@ export const services: ServiceItem[] = [
     desc: "Purpose-built signage made to suit your space, dimensions, materials and brand identity.",
     longDesc:
       "When off-the-shelf templates aren't enough, our fabrication workshop builds custom structures from ACP, mild steel, brass, brushed stainless steel, and cast acrylic—tailored to your architectural proportions and mounting surface.",
+    image: dimensionalImage,
+    imageAlt: "3D brushed metal dimensional letters fabricated for a storefront facade",
     items: "Custom signs · Metal letters · Engraved signs · Station signs",
     deliverables: [
       "ACP cladding & structural sign frames",
@@ -130,6 +147,8 @@ export const services: ServiceItem[] = [
     desc: "Accurately cut shapes, lettering and components for distinctive signage and display work.",
     longDesc:
       "Computer-controlled routing and laser cutting ensure razor-sharp edges, tight tolerances, and repeatable precision across acrylic, MDF, WPC, aluminum composite, and sheet metal—whether for a single bespoke emblem or bulk architectural letters.",
+    image: serviceCncLaserImage,
+    imageAlt: "CNC and laser cutter shaping 3D metal and acrylic signage letters",
     items: "CNC routing · Metal laser cutting · Cut lettering",
     deliverables: [
       "Precision laser-cut acrylic & metal logos",
@@ -137,7 +156,12 @@ export const services: ServiceItem[] = [
       "Stencil-cut illuminated fascia plates",
       "Custom display stands & cutouts",
     ],
-    applications: ["Interior Feature Walls", "Boutique Signage", "Architectural Jali", "Reception Desks"],
+    applications: [
+      "Interior Feature Walls",
+      "Boutique Signage",
+      "Architectural Jali",
+      "Reception Desks",
+    ],
     icon: Ruler,
   },
   {
@@ -147,6 +171,8 @@ export const services: ServiceItem[] = [
     desc: "Branded visual details that bring consistency to products, spaces and customer touchpoints.",
     longDesc:
       "Every touchpoint reinforces trust. We produce crisp sunboard mounts, point-of-sale displays, custom decals, and print collateral so your in-store and hand-held materials match the quality of your main signage.",
+    image: serviceDecalsImage,
+    imageAlt: "Custom die-cut stickers, sunboard counter displays, and branded print cards",
     items: "Graphics · Decals · Sun board · Business cards",
     deliverables: [
       "Foam-board & sunboard mounted displays",
@@ -164,6 +190,8 @@ export const services: ServiceItem[] = [
     desc: "High-visibility outdoor communication designed around the viewing distance, location and message.",
     longDesc:
       "Outdoor media has seconds to register. We plan typography scale, contrast, and structural durability around real viewing distances and traffic angles—delivering hoardings, pole kiosks, and rooftop displays that command attention.",
+    image: serviceBillboardImage,
+    imageAlt: "Illuminated commercial roadside billboard and architectural pylon sign at dusk",
     items: "Outdoor displays · Billboard graphics · Flex signage",
     deliverables: [
       "Highway & arterial hoarding graphics",
@@ -197,7 +225,7 @@ export const projects: ProjectItem[] = [
     category: "Vehicle branding",
     year: "UG / 2026",
     image: vehicleImage,
-    alt: "Vehicle branding visual placeholder — replace with a completed Ultimate Graphics project photograph",
+    alt: "Custom full commercial vehicle branding wrap produced by Ultimate Graphics in Bengaluru",
     size: "wide",
     summary:
       "Full commercial fleet wrap engineered with UV-laminated cast vinyl for crisp legibility at street speed and long-term weather durability.",
@@ -211,7 +239,7 @@ export const projects: ProjectItem[] = [
     category: "Dimensional signage",
     year: "UG / 2026",
     image: dimensionalImage,
-    alt: "Dimensional signage visual placeholder — replace with a completed Ultimate Graphics project photograph",
+    alt: "3D architectural dimensional signage lettering fabricated by Ultimate Graphics",
     size: "tall",
     summary:
       "Architectural 3D fabricated lettering mounted onto a textured facade, balancing daytime shadow depth with clean structural anchoring.",
@@ -225,7 +253,7 @@ export const projects: ProjectItem[] = [
     category: "Illuminated signage",
     year: "UG / 2026",
     image: neonImage,
-    alt: "Illuminated signage visual placeholder — replace with a completed Ultimate Graphics project photograph",
+    alt: "Illuminated LED and neon night signage crafted by Ultimate Graphics in Bengaluru",
     size: "tall",
     summary:
       "High-contrast illuminated night signage crafted for evening visibility, featuring uniform LED diffusion and weather-sealed power routing.",
@@ -288,6 +316,8 @@ export interface CapabilityItem {
   title: string;
   shortDesc: string;
   longDesc: string;
+  image: string;
+  imageAlt: string;
   specs: string[];
   icon: LucideIcon;
 }
@@ -299,6 +329,8 @@ export const capabilities: CapabilityItem[] = [
     shortDesc: "Large-format output, vinyl graphics, plotting and branded surfaces.",
     longDesc:
       "Colour-calibrated eco-solvent and UV large-format printing paired with precision vinyl plotting and protective lamination for indoor and outdoor longevity.",
+    image: serviceFlexImage,
+    imageAlt: "Large-format commercial printing and graphic production in Bengaluru",
     specs: ["High-DPI large-format print", "Contour vinyl plotting", "Matte & gloss UV lamination"],
     icon: Printer,
   },
@@ -308,7 +340,13 @@ export const capabilities: CapabilityItem[] = [
     shortDesc: "CNC routing, metal laser work, lettering and custom sign construction.",
     longDesc:
       "In-house routing, laser cutting, bending, and structural framing across acrylic, ACP, mild steel, and stainless steel for crisp edges and rigid builds.",
-    specs: ["CNC & laser precision cutting", "3D channel & metal fabrication", "ACP & structural subframes"],
+    image: serviceCncLaserImage,
+    imageAlt: "CNC routing and metal laser cutting of custom 3D signage letters",
+    specs: [
+      "CNC & laser precision cutting",
+      "3D channel & metal fabrication",
+      "ACP & structural subframes",
+    ],
     icon: Ruler,
   },
   {
@@ -317,6 +355,8 @@ export const capabilities: CapabilityItem[] = [
     shortDesc: "Illuminated signage and display solutions designed to be seen.",
     longDesc:
       "Uniform LED module spacing, weather-rated power supplies, and optical acrylic diffusion engineered for even glow without hotspots.",
+    image: neonImage,
+    imageAlt: "Illuminated LED channel signage glowing evenly at night",
     specs: ["IP65/IP67 LED modules", "Front-lit, halo & edge-lit", "Thermal & power-safe wiring"],
     icon: Lightbulb,
   },
@@ -326,7 +366,13 @@ export const capabilities: CapabilityItem[] = [
     shortDesc: "Coordinated delivery and installation for a clean, considered result.",
     longDesc:
       "Experienced installation teams equipped for facade mounting, glass film application, vehicle wrapping, and clean site handover across Bengaluru.",
-    specs: ["Laser-leveled facade mounting", "Bubble-free vinyl & wrap fitting", "Post-install illumination check"],
+    image: dimensionalImage,
+    imageAlt: "Installed architectural dimensional signage mounted cleanly on a building facade",
+    specs: [
+      "Laser-leveled facade mounting",
+      "Bubble-free vinyl & wrap fitting",
+      "Post-install illumination check",
+    ],
     icon: Wrench,
   },
 ];
