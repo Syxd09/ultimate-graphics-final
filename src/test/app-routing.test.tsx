@@ -12,6 +12,8 @@ describe("App routing", () => {
     "/about",
     "/work",
     "/services",
+    "/services/signage-led-displays",
+    "/services/vehicle-branding-wraps",
     "/capabilities",
     "/process",
     "/contact",

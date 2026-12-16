@@ -3,6 +3,7 @@ import { ArrowUpRight, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import ugIcon from "@/assets/ug-icon.png";
+import ugWordmark from "@/assets/ug-wordmark.png";
 import { EnquiryForm, SiteLayout } from "@/components/SiteLayout";
 import { capabilities as defaultCapabilities, services as defaultServices } from "@/data/site-data";
 import { useCmsData } from "@/lib/cms-context";
@@ -93,8 +94,15 @@ function HomePage() {
           <div className="hero-frame-inner">
             <p className="hero-frame-kicker">{hero.kicker}</p>
             <div className="hero-frame-title">
-              <h1 id="hero-title">{hero.title}</h1>
-              <span className="hero-frame-subtitle">{hero.subtitle}</span>
+              <h1 id="hero-title" className="hero-wordmark-heading">
+                <img
+                  src={ugWordmark}
+                  alt={`${hero.title} ${hero.subtitle}`}
+                  className="hero-wordmark-img"
+                  width={1024}
+                  height={178}
+                />
+              </h1>
             </div>
 
             <div className="hero-frame-mid">
@@ -150,9 +158,9 @@ function HomePage() {
 
           <div className="hero-hud-right">
             <div className="hero-hud-badge">
-              <img src={ugIcon} alt="" width={24} height={24} />
-              <div>
-                <strong>{hero.badgeTitle}</strong>
+              <img src={ugIcon} alt="" width={26} height={26} />
+              <div className="hero-hud-badge-copy">
+                <strong>{hero.badgeTitle.replace(/®/g, "")}</strong>
                 <span>{hero.badgeSubtitle}</span>
               </div>
             </div>
@@ -285,12 +293,17 @@ function HomePage() {
                   <Icon size={21} strokeWidth={1.45} />
                 </div>
                 <div className="service-main">
-                  <h3>{service.title}</h3>
+                  <h3>
+                    <Link to="/services/$slug" params={{ slug: service.slug }}>
+                      {service.title}
+                    </Link>
+                  </h3>
                   <p>{service.desc}</p>
                   <small>{service.items}</small>
                 </div>
                 <Link
-                  to="/services"
+                  to="/services/$slug"
+                  params={{ slug: service.slug }}
                   aria-label={`More details about ${service.title}`}
                   className="service-link"
                 >

@@ -4,7 +4,7 @@ import { PageHero, SiteLayout } from "@/components/SiteLayout";
 import { services as defaultServices } from "@/data/site-data";
 import { useCmsData } from "@/lib/cms-context";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       { title: "What We Do | Ultimate Graphics — Signage & Printing Bengaluru" },
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/services")({
 });
 
 function ServicesPage() {
-  const { services, contact } = useCmsData();
+  const { services } = useCmsData();
   return (
     <SiteLayout>
       <PageHero
@@ -48,16 +48,25 @@ function ServicesPage() {
             const Icon = defaultServices.find((s) => s.n === service.n)?.icon ?? ArrowUpRight;
             return (
               <article className="service-detail-card" key={service.n}>
-                <div className="service-card-media">
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: service.slug }}
+                  className="service-card-media"
+                  aria-label={`Explore ${service.title}`}
+                >
                   <img src={service.image} alt={service.imageAlt} loading="lazy" />
                   <span className="service-card-num">{service.n}</span>
                   <div className="service-card-icon">
                     <Icon size={18} strokeWidth={1.5} />
                   </div>
-                </div>
+                </Link>
 
                 <div className="service-detail-body">
-                  <h3>{service.title}</h3>
+                  <h3>
+                    <Link to="/services/$slug" params={{ slug: service.slug }}>
+                      {service.title}
+                    </Link>
+                  </h3>
                   <p className="service-detail-lead">{service.desc}</p>
 
                   <div className="service-tags">
@@ -67,16 +76,21 @@ function ServicesPage() {
                   </div>
 
                   <div className="service-detail-footer">
-                    <Link className="underlined-link" to="/contact">
-                      Enquire about this service <ArrowUpRight size={14} />
+                    <Link
+                      className="underlined-link"
+                      to="/services/$slug"
+                      params={{ slug: service.slug }}
+                    >
+                      Explore {service.title} <ArrowUpRight size={14} />
                     </Link>
-                    <a
-                      href={`tel:${contact.phone}`}
+                    <Link
+                      to="/services/$slug"
+                      params={{ slug: service.slug }}
                       className="service-link"
-                      aria-label={`Call about ${service.title}`}
+                      aria-label={`Full details for ${service.title}`}
                     >
                       <ArrowUpRight size={17} />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>

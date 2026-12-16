@@ -110,9 +110,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             onClick={closeMenu}
           >
             <span className="brand-icon-box">
-              <img src={ugIcon} alt="" width={42} height={42} />
+              <img src={ugIcon} alt="" width={30} height={30} />
             </span>
-            <span className="brand-wordmark">ULTIMATE GRAPHICS®</span>
+            <span className="brand-wordmark">ULTIMATE GRAPHICS</span>
           </Link>
           <span className="brand-divider" aria-hidden="true" />
           <span className="brand-tagline">
