@@ -33,7 +33,7 @@ export const Route = createFileRoute("/services/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Service | Ultimate Graphics" }] };
     const seo = getServiceSeoDetails(loaderData);
-    const url = `https://ultimate-graphics.netlify.app/services/${loaderData.slug}`;
+    const url = `https://ultimategraphics.netlify.app/services/${loaderData.slug}`;
     return {
       meta: [
         { title: seo.seoTitle },
@@ -57,7 +57,7 @@ function ServiceDetailPage() {
   const seo = getServiceSeoDetails(service);
   const Icon = defaultServices.find((s) => s.n === service.n)?.icon ?? ArrowUpRight;
   const relatedServices = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const pageUrl = `https://ultimate-graphics.netlify.app/services/${service.slug}`;
+  const pageUrl = `https://ultimategraphics.netlify.app/services/${service.slug}`;
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -106,13 +106,13 @@ function ServiceDetailPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://ultimate-graphics.netlify.app/",
+        item: "https://ultimategraphics.netlify.app/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "What We Do",
-        item: "https://ultimate-graphics.netlify.app/services",
+        item: "https://ultimategraphics.netlify.app/services",
       },
       {
         "@type": "ListItem",

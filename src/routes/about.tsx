@@ -12,9 +12,9 @@ export const Route = createFileRoute("/about")({
         content:
           "16+ years of hands-on signage, printing, branding and fabrication expertise in JP Nagar 9th Phase, Bengaluru.",
       },
-      { property: "og:url", content: "https://ultimate-graphics.netlify.app/about" },
+      { property: "og:url", content: "https://ultimategraphics.netlify.app/about" },
     ],
-    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/about" }],
+    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/about" }],
   }),
   component: AboutPage,
 });

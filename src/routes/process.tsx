@@ -12,9 +12,9 @@ export const Route = createFileRoute("/process")({
         content:
           "Our 4-stage signage and branding workflow: Discover, Design, Produce, and Install — from brief to built in Bengaluru.",
       },
-      { property: "og:url", content: "https://ultimate-graphics.netlify.app/process" },
+      { property: "og:url", content: "https://ultimategraphics.netlify.app/process" },
     ],
-    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/process" }],
+    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/process" }],
   }),
   component: ProcessPage,
 });

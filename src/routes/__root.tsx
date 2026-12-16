@@ -100,9 +100,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Ultimate Graphics" },
-      { property: "og:image", content: "https://ultimate-graphics.netlify.app/og-image.jpg" },
+      { property: "og:image", content: "https://ultimategraphics.netlify.app/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://ultimate-graphics.netlify.app/og-image.jpg" },
+      { name: "twitter:image", content: "https://ultimategraphics.netlify.app/og-image.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -119,8 +119,8 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Ultimate Graphics",
-  url: "https://ultimate-graphics.netlify.app",
-  image: "https://ultimate-graphics.netlify.app/og-image.jpg",
+  url: "https://ultimategraphics.netlify.app",
+  image: "https://ultimategraphics.netlify.app/og-image.jpg",
   telephone: "+918050093019",
   address: {
     "@type": "PostalAddress",

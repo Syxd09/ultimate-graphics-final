@@ -13,9 +13,9 @@ export const Route = createFileRoute("/capabilities")({
         content:
           "In-house print & graphics, CNC & laser fabrication, LED illumination engineering, and on-site installation across Bengaluru.",
       },
-      { property: "og:url", content: "https://ultimate-graphics.netlify.app/capabilities" },
+      { property: "og:url", content: "https://ultimategraphics.netlify.app/capabilities" },
     ],
-    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/capabilities" }],
+    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/capabilities" }],
   }),
   component: CapabilitiesPage,
 });

@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://ultimate-graphics.netlify.app/sitemap.xml
+Sitemap: https://ultimategraphics.netlify.app/sitemap.xml

@@ -13,9 +13,9 @@ export const Route = createFileRoute("/work")({
         content:
           "Explore visual directions across vehicle branding, dimensional signage, and illuminated LED displays by Ultimate Graphics.",
       },
-      { property: "og:url", content: "https://ultimate-graphics.netlify.app/work" },
+      { property: "og:url", content: "https://ultimategraphics.netlify.app/work" },
     ],
-    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/work" }],
+    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/work" }],
   }),
   component: WorkPage,
 });

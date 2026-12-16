@@ -13,9 +13,9 @@ export const Route = createFileRoute("/contact")({
         content:
           "Start a signage, printing, vehicle branding, or fabrication project with Ultimate Graphics in Bengaluru. Call 080500 93019 or enquire on WhatsApp.",
       },
-      { property: "og:url", content: "https://ultimate-graphics.netlify.app/contact" },
+      { property: "og:url", content: "https://ultimategraphics.netlify.app/contact" },
     ],
-    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/contact" }],
+    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/contact" }],
   }),
   component: ContactPage,
 });

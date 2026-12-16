@@ -13,9 +13,9 @@ export const Route = createFileRoute("/journal/")({
         content:
           "Practical guides on LED signage, vehicle wraps, CNC & laser-cut letters, and storefront visibility from Ultimate Graphics in Bengaluru.",
       },
-      { property: "og:url", content: "https://ultimate-graphics.netlify.app/journal" },
+      { property: "og:url", content: "https://ultimategraphics.netlify.app/journal" },
     ],
-    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/journal" }],
+    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/journal" }],
   }),
   component: JournalIndexPage,
 });

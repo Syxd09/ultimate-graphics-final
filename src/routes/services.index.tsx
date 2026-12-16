@@ -13,9 +13,9 @@ export const Route = createFileRoute("/services/")({
         content:
           "Explore 8 specialized signage, LED display, vehicle branding, flex/vinyl printing, CNC/laser-cut and outdoor advertising services.",
       },
-      { property: "og:url", content: "https://ultimate-graphics.netlify.app/services" },
+      { property: "og:url", content: "https://ultimategraphics.netlify.app/services" },
     ],
-    links: [{ rel: "canonical", href: "https://ultimate-graphics.netlify.app/services" }],
+    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/services" }],
   }),
   component: ServicesPage,
 });

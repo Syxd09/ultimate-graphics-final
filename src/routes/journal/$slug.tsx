@@ -20,7 +20,7 @@ export const Route = createFileRoute("/journal/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Article | Ultimate Graphics" }] };
-    const url = `https://ultimate-graphics.netlify.app/journal/${loaderData.slug}`;
+    const url = `https://ultimategraphics.netlify.app/journal/${loaderData.slug}`;
     return {
       meta: [
         { title: `${loaderData.title} | Ultimate Graphics` },
@@ -48,7 +48,7 @@ function JournalArticlePage() {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: "https://ultimate-graphics.netlify.app/og-image.jpg",
+    image: "https://ultimategraphics.netlify.app/og-image.jpg",
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     author: {
@@ -60,12 +60,12 @@ function JournalArticlePage() {
       name: "Ultimate Graphics",
       logo: {
         "@type": "ImageObject",
-        url: "https://ultimate-graphics.netlify.app/favicon.png",
+        url: "https://ultimategraphics.netlify.app/favicon.png",
       },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://ultimate-graphics.netlify.app/journal/${post.slug}`,
+      "@id": `https://ultimategraphics.netlify.app/journal/${post.slug}`,
     },
   };
 
