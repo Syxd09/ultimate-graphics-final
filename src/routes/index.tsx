@@ -88,7 +88,16 @@ function HomePage() {
           playsInline
           preload="metadata"
           poster="/og-image.jpg"
-        />
+          aria-hidden="true"
+        >
+          <track
+            kind="captions"
+            src="/assets/hero-captions.vtt"
+            srcLang="en"
+            label="Background workshop visuals"
+            default
+          />
+        </video>
         <div className="hero-overlay" />
         <div className="hero-grain" />
 
@@ -194,7 +203,13 @@ function HomePage() {
 
           <div className="hero-hud-right">
             <div className="hero-hud-badge">
-              <InnerHeroGif className="" alt="" width={26} height={26} />
+              <InnerHeroGif
+                src="/assets/hero-accent-sm.gif"
+                className=""
+                alt=""
+                width={26}
+                height={26}
+              />
               <div className="hero-hud-badge-copy">
                 <strong>{hero.badgeTitle.replace(/®/g, "")}</strong>
                 <span>{hero.badgeSubtitle}</span>
@@ -279,7 +294,7 @@ function HomePage() {
             const media = getProjectMedia(project);
             const videoCount = media.filter((m) => m.type === "video").length;
             return (
-              <article
+              <div
                 className={`project-card project-${project.size} is-interactive`}
                 key={project.id || project.title}
                 onMouseEnter={() => setHoveredProjectId(project.id)}
@@ -315,7 +330,7 @@ function HomePage() {
                   </div>
                   <span>{project.year}</span>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

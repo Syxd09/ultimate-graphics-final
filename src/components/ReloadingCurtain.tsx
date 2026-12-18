@@ -185,6 +185,8 @@ export function ReloadingCurtain() {
           src={ugHeaderLogo}
           alt="Ultimate Graphics"
           className="curtain-logo"
+          width={260}
+          height={45}
           style={{
             filter: palette.isLight ? "brightness(0)" : "brightness(0) invert(1)",
           }}

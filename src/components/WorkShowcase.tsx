@@ -94,7 +94,7 @@ export function WorkShowcase({ initialProjectId }: WorkShowcaseProps) {
             const photoCount = media.filter((m) => m.type === "image").length;
             const videoCount = media.filter((m) => m.type === "video").length;
             return (
-              <article
+              <div
                 className="project-card work-detail-card is-interactive"
                 key={project.id}
                 onMouseEnter={() => setHoveredId(project.id)}
@@ -147,7 +147,7 @@ export function WorkShowcase({ initialProjectId }: WorkShowcaseProps) {
                     </div>
                   </div>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

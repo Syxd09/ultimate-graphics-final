@@ -196,7 +196,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="footer-main">
           <Link className="footer-logo" to="/" aria-label="Ultimate Graphics home">
-            <img src={ugFooterLogo} alt="Ultimate Graphics" loading="lazy" decoding="async" />
+            <img
+              src={ugFooterLogo}
+              alt="Ultimate Graphics"
+              width={180}
+              height={31}
+              loading="lazy"
+              decoding="async"
+            />
           </Link>
           <p>
             WE CREATE.

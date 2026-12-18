@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 interface InnerHeroGifProps {
+  src?: string;
   className?: string;
   alt?: string;
   width?: number;
@@ -8,6 +9,7 @@ interface InnerHeroGifProps {
 }
 
 export function InnerHeroGif({
+  src = "/assets/hero-accent.gif",
   className = "inner-hero-gif",
   alt = "",
   width,
@@ -45,7 +47,7 @@ export function InnerHeroGif({
   return (
     <img
       key={playCount}
-      src={`/assets/hero-accent.gif?play=${playCount}`}
+      src={`${src}?play=${playCount}`}
       alt={alt}
       className={className}
       width={width}

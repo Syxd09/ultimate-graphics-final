@@ -61,6 +61,9 @@ export function CustomCursor() {
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
       }
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     const onMouseDown = () => {
@@ -79,8 +82,19 @@ export function CustomCursor() {
     };
 
     const tick = () => {
-      ringX += (targetX - ringX) * 0.16;
-      ringY += (targetY - ringY) * 0.16;
+      const dx = targetX - ringX;
+      const dy = targetY - ringY;
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        ringX = targetX;
+        ringY = targetY;
+        if (ringRef.current) {
+          ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        }
+        rafId = 0;
+        return;
+      }
+      ringX += dx * 0.16;
+      ringY += dy * 0.16;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }
@@ -92,7 +106,6 @@ export function CustomCursor() {
     window.addEventListener("mouseup", onMouseUp, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
     document.addEventListener("mouseenter", onMouseEnter);
-    rafId = window.requestAnimationFrame(tick);
 
     return () => {
       document.body.classList.remove("has-custom-cursor");
