@@ -1,10 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Phone } from "lucide-react";
+import { InnerHeroGif } from "@/components/InnerHeroGif";
 import { EnquiryForm, SiteLayout } from "@/components/SiteLayout";
 import { getServiceSeoDetails } from "@/data/service-seo-data";
 import { services as defaultServices } from "@/data/site-data";
 import { getPublicCmsFn } from "@/lib/admin-fns";
 import { useCmsData } from "@/lib/cms-context";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: async ({ params }) => {
@@ -33,20 +35,12 @@ export const Route = createFileRoute("/services/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Service | Ultimate Graphics" }] };
     const seo = getServiceSeoDetails(loaderData);
-    const url = `https://ultimategraphics.netlify.app/services/${loaderData.slug}`;
-    return {
-      meta: [
-        { title: seo.seoTitle },
-        { name: "description", content: seo.seoDescription },
-        { name: "keywords", content: seo.keywords },
-        { property: "og:type", content: "website" },
-        { property: "og:title", content: seo.seoTitle },
-        { property: "og:description", content: seo.seoDescription },
-        { property: "og:url", content: url },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: url }],
-    };
+    return buildPageHead({
+      title: seo.seoTitle,
+      description: seo.seoDescription,
+      path: `/services/${loaderData.slug}`,
+      keywords: seo.keywords,
+    });
   },
   component: ServiceDetailPage,
 });
@@ -134,6 +128,7 @@ function ServiceDetailPage() {
 
       <section className="inner-hero">
         <div className="inner-hero-grain" aria-hidden="true" />
+        <InnerHeroGif />
         <div className="inner-hero-inner">
           <div className="section-kicker light">
             <span>SERVICE {service.n} / BENGALURU</span>

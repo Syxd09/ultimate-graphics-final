@@ -32,7 +32,7 @@ export interface CmsHeroConfig {
   manifestoBold2: string;
   founderName: string;
   founderRole: string;
-  disciplines: [string, string, string];
+  disciplines: string[];
   locationLeft: string;
   locationRight: string;
   badgeTitle: string;
@@ -74,6 +74,8 @@ export interface CmsProjectItem {
   summary: string;
   materials: string;
   scope: string;
+  gallery?: string[];
+  videos?: string[];
 }
 
 export interface CmsCapabilityItem {
@@ -121,11 +123,12 @@ export function createDefaultCmsData(): CmsData {
       subtitle: "GRAPHICS",
       manifestoLead: "CUSTOM SIGNAGE, LARGE-FORMAT PRINTING & PRECISION FABRICATION IN",
       manifestoBold1: "BENGALURU.",
-      manifestoMid: "16 YEARS OF HANDS-ON WORK",
-      manifestoBold2: "BUILT TO STAND OUT DAY AND NIGHT.",
+      manifestoMid:
+        "16 YEARS OF HANDS-ON WORK ACROSS LED BOARDS, ACP CLADDING, RETAIL GRAPHICS & FLEET BRANDING —",
+      manifestoBold2: "BUILT IN-HOUSE TO STAND OUT DAY AND NIGHT.",
       founderName: "Syed Matheen",
       founderRole: "Founder · Bengaluru",
-      disciplines: ["SIGNAGE", "PRINTING", "FABRICATION"],
+      disciplines: ["SIGNAGE", "PRINTING", "BRANDING", "FABRICATION"],
       locationLeft: "JP NAGAR 9TH PHASE",
       locationRight: "BENGALURU, INDIA",
       badgeTitle: "Ultimate Graphics®",

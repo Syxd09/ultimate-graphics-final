@@ -23,7 +23,11 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import ugIcon from "@/assets/ug-icon.png";
-import { AdminImageField } from "@/components/AdminImageField";
+import {
+  AdminImageField,
+  AdminMultiImageField,
+  AdminVideoListField,
+} from "@/components/AdminImageField";
 import type { AdminStoreState, CmsData, LeadStatus } from "@/data/cms-types";
 import { capabilities as defaultCapabilities, services as defaultServices } from "@/data/site-data";
 import {
@@ -69,6 +73,8 @@ const emptyProjectDraft = {
   summary: "",
   materials: "",
   scope: "",
+  gallery: [] as string[],
+  videos: [] as string[],
 };
 
 const emptyCapabilityDraft = {
@@ -186,6 +192,8 @@ function AdminDashboardPage() {
             summary: projectDraft.summary.trim(),
             materials: projectDraft.materials.trim(),
             scope: projectDraft.scope.trim(),
+            gallery: projectDraft.gallery,
+            videos: projectDraft.videos,
           },
         ],
       });
@@ -829,6 +837,17 @@ function AdminDashboardPage() {
                   </label>
                 </div>
                 <label>
+                  Email Address
+                  <input
+                    type="email"
+                    placeholder="ultimategraphics93@gmail.com"
+                    value={cms.contact.email ?? ""}
+                    onChange={(e) =>
+                      setCms({ ...cms, contact: { ...cms.contact, email: e.target.value } })
+                    }
+                  />
+                </label>
+                <label>
                   Full Address
                   <textarea
                     rows={2}
@@ -838,6 +857,64 @@ function AdminDashboardPage() {
                     }
                   />
                 </label>
+                <div className="admin-two-col">
+                  <label>
+                    Instagram URL (leave blank to hide icon)
+                    <input
+                      type="url"
+                      placeholder="https://instagram.com/yourhandle"
+                      value={cms.contact.instagramUrl ?? ""}
+                      onChange={(e) =>
+                        setCms({
+                          ...cms,
+                          contact: { ...cms.contact, instagramUrl: e.target.value },
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    YouTube URL (leave blank to hide icon)
+                    <input
+                      type="url"
+                      placeholder="https://youtube.com/@yourchannel"
+                      value={cms.contact.youtubeUrl ?? ""}
+                      onChange={(e) =>
+                        setCms({
+                          ...cms,
+                          contact: { ...cms.contact, youtubeUrl: e.target.value },
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Facebook URL (leave blank to hide icon)
+                    <input
+                      type="url"
+                      placeholder="https://facebook.com/yourpage"
+                      value={cms.contact.facebookUrl ?? ""}
+                      onChange={(e) =>
+                        setCms({
+                          ...cms,
+                          contact: { ...cms.contact, facebookUrl: e.target.value },
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Pinterest URL (leave blank to hide icon)
+                    <input
+                      type="url"
+                      placeholder="https://pinterest.com/yourprofile"
+                      value={cms.contact.pinterestUrl ?? ""}
+                      onChange={(e) =>
+                        setCms({
+                          ...cms,
+                          contact: { ...cms.contact, pinterestUrl: e.target.value },
+                        })
+                      }
+                    />
+                  </label>
+                </div>
               </div>
             </div>
           ) : null}
@@ -1011,11 +1088,31 @@ function AdminDashboardPage() {
                       </div>
 
                       <AdminImageField
-                        label="Project Photo"
+                        label="Cover Photo"
                         value={project.image}
                         onChange={(nextImage) => {
                           const next = [...cms.projects];
                           next[idx] = { ...project, image: nextImage };
+                          setCms({ ...cms, projects: next });
+                        }}
+                      />
+
+                      <AdminMultiImageField
+                        label="Additional Gallery Photos"
+                        values={project.gallery ?? []}
+                        onChange={(nextGallery) => {
+                          const next = [...cms.projects];
+                          next[idx] = { ...project, gallery: nextGallery };
+                          setCms({ ...cms, projects: next });
+                        }}
+                      />
+
+                      <AdminVideoListField
+                        label="Project Videos"
+                        values={project.videos ?? []}
+                        onChange={(nextVideos) => {
+                          const next = [...cms.projects];
+                          next[idx] = { ...project, videos: nextVideos };
                           setCms({ ...cms, projects: next });
                         }}
                       />
@@ -1550,9 +1647,19 @@ function AdminDashboardPage() {
               {addModal === "project" ? (
                 <>
                   <AdminImageField
-                    label="Project Photo"
+                    label="Cover Photo"
                     value={projectDraft.image}
                     onChange={(img) => setProjectDraft((v) => ({ ...v, image: img }))}
+                  />
+                  <AdminMultiImageField
+                    label="Additional Gallery Photos"
+                    values={projectDraft.gallery}
+                    onChange={(gallery) => setProjectDraft((v) => ({ ...v, gallery }))}
+                  />
+                  <AdminVideoListField
+                    label="Project Videos"
+                    values={projectDraft.videos}
+                    onChange={(videos) => setProjectDraft((v) => ({ ...v, videos }))}
                   />
                   <div className="admin-two-col">
                     <label>

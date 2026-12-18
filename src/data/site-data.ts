@@ -19,9 +19,14 @@ import serviceVinylImage from "@/assets/service-vinyl-printing.jpg";
 import vehicleImage from "@/assets/vehicle-branding-project.jpg";
 
 export const contactInfo = {
-  phone: "+918050093019",
-  phoneDisplay: "080500 93019",
-  whatsappNumber: "918050093019",
+  phone: "+918050096486",
+  phoneDisplay: "080500 96486",
+  whatsappNumber: "918050096486",
+  email: "ultimategraphics93@gmail.com",
+  instagramUrl: "",
+  youtubeUrl: "",
+  facebookUrl: "",
+  pinterestUrl: "",
   address:
     "Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase, Bengaluru, Karnataka 560108, India",
   shortLocation: "JP Nagar 9th Phase, Bengaluru, Karnataka, India",
@@ -215,6 +220,8 @@ export interface ProjectItem {
   summary: string;
   materials: string;
   scope: string;
+  gallery?: string[];
+  videos?: string[];
   placeholder?: boolean;
 }
 

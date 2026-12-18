@@ -33,6 +33,7 @@ export default defineConfig(({ command }) => ({
       ? [
           nitro({
             preset: "netlify",
+            inlineDynamicImports: true,
           }),
         ]
       : []),

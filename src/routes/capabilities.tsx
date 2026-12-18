@@ -3,20 +3,18 @@ import { ArrowUpRight } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
 import { capabilities as defaultCapabilities } from "@/data/site-data";
 import { useCmsData } from "@/lib/cms-context";
+import { buildBreadcrumbSchema, buildFaqSchema, buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/capabilities")({
-  head: () => ({
-    meta: [
-      { title: "Our Capabilities | Ultimate Graphics — Bengaluru" },
-      {
-        name: "description",
-        content:
-          "In-house print & graphics, CNC & laser fabrication, LED illumination engineering, and on-site installation across Bengaluru.",
-      },
-      { property: "og:url", content: "https://ultimategraphics.netlify.app/capabilities" },
-    ],
-    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/capabilities" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "ACP Cladding, Metal Fabrication & Print Capabilities | Ultimate Graphics",
+      description:
+        "In-house ACP cladding, 304 stainless steel & brass metal fabrication, CNC routing, fiber laser cutting, LED engineering, and large-format printing in Bengaluru.",
+      path: "/capabilities",
+      keywords:
+        "ACP cladding Bengaluru, metal fabrication signage, CNC routing, laser cutting acrylic steel, LED sign board fabrication, large format printing Bengaluru",
+    }),
   component: CapabilitiesPage,
 });
 
@@ -31,8 +29,29 @@ const materialMatrix = [
 
 function CapabilitiesPage() {
   const { capabilities } = useCmsData();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Capabilities", path: "/capabilities" },
+  ]);
+  const faqSchema = buildFaqSchema([
+    {
+      question: "What materials does Ultimate Graphics fabricate signage from?",
+      answer:
+        "We fabricate using cast and extruded acrylic, 3mm–4mm ACP (Aluminium Composite Panel), 304 stainless steel, brass, mild steel box-pipe framing, and outdoor-rated cast/polymeric vinyl.",
+    },
+    {
+      question: "Do you have in-house CNC routing and laser cutting in Bengaluru?",
+      answer:
+        "Yes. Our JP Nagar 9th Phase workshop handles CNC routing for acrylic, ACP, MDF, and PVC foam, as well as fiber laser cutting for stainless steel, brass, and aluminum letters.",
+    },
+  ]);
+
   return (
     <SiteLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, faqSchema]) }}
+      />
       <PageHero
         kickerLeft="04 / OUR CAPABILITIES"
         kickerRight="THE WORK BEHIND THE RESULT"

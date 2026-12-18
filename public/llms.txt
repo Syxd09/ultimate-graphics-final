@@ -1,0 +1,35 @@
+# Ultimate Graphics — Signage, Printing, Branding & Fabrication (Bengaluru)
+
+> Ultimate Graphics is an architectural signage, LED display, ACP cladding, metal fabrication, vehicle branding, and large-format printing studio established in 2010 in JP Nagar 9th Phase, Bengaluru, Karnataka, India.
+
+## Business Overview
+- **Company:** Ultimate Graphics
+- **Established:** 2010 (16+ years of hands-on fabrication & signage experience)
+- **Founder:** Syed Matheen
+- **Location:** Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase, Bengaluru, Karnataka 560108, India
+- **Phone / WhatsApp:** +91 80500 96486 (`080500 96486`)
+- **Email:** ultimategraphics93@gmail.com
+- **Hours:** Monday – Saturday, 9:30 AM – 7:30 PM IST
+- **Service Area:** Bengaluru & across Karnataka (JP Nagar, Jayanagar, Koramangala, Indiranagar, HSR Layout, Electronic City, Whitefield, Marathahalli, Peenya, Yeshwanthpur, MG Road, Yelahanka)
+- **Website:** https://ultimategraphics.netlify.app
+- **Full Documentation for AI Agents:** https://ultimategraphics.netlify.app/llms-full.txt
+
+## Core Services
+- [All Services Overview](https://ultimategraphics.netlify.app/services): Complete signage, printing, branding, and fabrication catalog.
+- [Signage & LED Displays](https://ultimategraphics.netlify.app/services/signage-led-displays): 3D acrylic/SS channel letters, front-lit, halo-lit, edge-lit LED sign boards, and neon signage.
+- [Custom Signage Fabrication](https://ultimategraphics.netlify.app/services/custom-signage-fabrication): ACP cladding facades, structural MS/SS frames, pylons, wayfinding totems, and architectural sign systems.
+- [CNC & Laser-Cut Signage](https://ultimategraphics.netlify.app/services/cnc-laser-cut-signage): Precision CNC routing and fiber laser cutting on stainless steel, brass, aluminum, ACP, acrylic, and MDF.
+- [Vehicle Branding & Wraps](https://ultimategraphics.netlify.app/services/vehicle-branding-wraps): Commercial fleet wraps, delivery van branding, car/bus graphics, and UV-laminated cast vinyl lettering.
+- [Flex Printing](https://ultimategraphics.netlify.app/services/flex-printing): High-resolution large-format frontlit, backlit, and star flex banners, hoardings, and event backdrops.
+- [Vinyl Printing](https://ultimategraphics.netlify.app/services/vinyl-printing): Self-adhesive vinyl, matte/gloss UV-laminated prints, frosted glass film, and one-way vision window graphics.
+- [Graphics, Decals & Displays](https://ultimategraphics.netlify.app/services/graphics-decals-displays): Die-cut decals, safety signage, retail POP displays, standees, and custom wall murals.
+- [Billboard & Outdoor Advertising](https://ultimategraphics.netlify.app/services/billboard-outdoor-advertising): Highway hoardings, unipole skins, pole kiosks, and outdoor campaign production.
+
+## Key Pages
+- [Home](https://ultimategraphics.netlify.app/): Studio overview, selected projects, services, capabilities, and process.
+- [About Us](https://ultimategraphics.netlify.app/about): 16 years of in-house craft in Bengaluru.
+- [Selected Work](https://ultimategraphics.netlify.app/work): Portfolio of signage, LED, ACP cladding, and fleet wrap projects.
+- [Capabilities](https://ultimategraphics.netlify.app/capabilities): In-house design, wide-format print, CNC/laser fabrication, and site installation.
+- [Process](https://ultimategraphics.netlify.app/process): Brief, site survey, fabrication, and installation workflow.
+- [Journal](https://ultimategraphics.netlify.app/journal): Technical signage & fabrication guides for Bengaluru businesses.
+- [Contact & Quote](https://ultimategraphics.netlify.app/contact): Direct phone, WhatsApp, email, workshop directions, and project enquiry form.

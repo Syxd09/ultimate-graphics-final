@@ -2,27 +2,42 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
 import { useCmsData } from "@/lib/cms-context";
+import { buildBreadcrumbSchema, buildPageHead, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "Who We Are | Ultimate Graphics — Bengaluru" },
-      {
-        name: "description",
-        content:
-          "16+ years of hands-on signage, printing, branding and fabrication expertise in JP Nagar 9th Phase, Bengaluru.",
-      },
-      { property: "og:url", content: "https://ultimategraphics.netlify.app/about" },
-    ],
-    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/about" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Who We Are | Ultimate Graphics — Bengaluru",
+      description:
+        "16+ years of hands-on signage, printing, branding and metal fabrication expertise in JP Nagar 9th Phase, Bengaluru. Established 2010 by Syed Matheen.",
+      path: "/about",
+      keywords:
+        "Ultimate Graphics Bengaluru, signage company JP Nagar, Syed Matheen Ultimate Graphics, architectural signage studio Bengaluru, printing and fabrication since 2010",
+    }),
   component: AboutPage,
 });
 
 function AboutPage() {
   const { about, companyValues, contact } = useCmsData();
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "Who We Are — Ultimate Graphics Bengaluru",
+    url: `${SITE_URL}/about`,
+    description: about.heroLead,
+    mainEntity: { "@id": `${SITE_URL}/#localbusiness` },
+  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Who We Are", path: "/about" },
+  ]);
+
   return (
     <SiteLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([aboutSchema, breadcrumbSchema]) }}
+      />
       <PageHero
         kickerLeft="01 / WHO WE ARE"
         kickerRight="THE FIRST IMPRESSION MATTERS"

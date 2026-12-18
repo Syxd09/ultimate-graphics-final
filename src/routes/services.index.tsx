@@ -3,27 +3,63 @@ import { ArrowUpRight } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
 import { services as defaultServices } from "@/data/site-data";
 import { useCmsData } from "@/lib/cms-context";
+import { buildBreadcrumbSchema, buildFaqSchema, buildPageHead, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/")({
-  head: () => ({
-    meta: [
-      { title: "What We Do | Ultimate Graphics — Signage & Printing Bengaluru" },
-      {
-        name: "description",
-        content:
-          "Explore 8 specialized signage, LED display, vehicle branding, flex/vinyl printing, CNC/laser-cut and outdoor advertising services.",
-      },
-      { property: "og:url", content: "https://ultimategraphics.netlify.app/services" },
-    ],
-    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/services" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Signage, ACP Cladding, LED Boards & Printing Services | Ultimate Graphics",
+      description:
+        "8 in-house signage & branding services in Bengaluru: LED sign boards, ACP cladding, metal fabrication, vehicle wraps, flex/vinyl printing, CNC & laser cutting, and hoardings.",
+      path: "/services",
+      keywords:
+        "signage services Bengaluru, LED sign boards, ACP cladding elevation, metal sign fabrication, vehicle wraps, flex printing, vinyl printing, CNC laser signage",
+    }),
   component: ServicesPage,
 });
 
 function ServicesPage() {
   const { services } = useCmsData();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Signage, Printing & Fabrication Services in Bengaluru",
+    url: `${SITE_URL}/services`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: services.map((s, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: s.title,
+        url: `${SITE_URL}/services/${s.slug}`,
+      })),
+    },
+  };
+  const faqSchema = buildFaqSchema([
+    {
+      question: "What types of LED sign boards does Ultimate Graphics build in Bengaluru?",
+      answer:
+        "We manufacture front-lit 3D acrylic channel letters, halo-lit stainless steel letters, flex-face lightboxes, and LED neon flex signs with IP67 waterproof LED modules.",
+    },
+    {
+      question: "Does Ultimate Graphics provide on-site installation across Bengaluru?",
+      answer:
+        "Yes. From our JP Nagar 9th Phase workshop, our rigging and electrical team handles site surveys, mounting, ACP cladding, and sign installation across all Bengaluru commercial hubs.",
+    },
+  ]);
+
   return (
     <SiteLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([breadcrumbSchema, collectionSchema, faqSchema]),
+        }}
+      />
       <PageHero
         kickerLeft="03 / WHAT WE DO"
         kickerRight="IDEA TO INSTALLATION"

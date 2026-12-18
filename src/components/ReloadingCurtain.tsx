@@ -30,6 +30,12 @@ function nextPaletteIndex(): number {
   }
 }
 
+function isSameWorkLightboxTransition(a: string, b: string): boolean {
+  const isWorkA = a === "/work" || a.startsWith("/work/");
+  const isWorkB = b === "/work" || b.startsWith("/work/");
+  return isWorkA && isWorkB;
+}
+
 export function ReloadingCurtain() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [phase, setPhase] = useState<CurtainPhase>("holding");
@@ -50,6 +56,15 @@ export function ReloadingCurtain() {
       doneTimerRef.current = null;
     }
   };
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (pathname.startsWith("/admin") || phase === "idle") {
+      document.body.dataset["curtainState"] = "ready";
+    } else {
+      document.body.dataset["curtainState"] = "waiting";
+    }
+  }, [phase, pathname]);
 
   // Initial load sequence
   useEffect(() => {
@@ -102,7 +117,8 @@ export function ReloadingCurtain() {
 
       const targetUrl = new URL(href, window.location.origin);
       if (targetUrl.origin !== window.location.origin) return;
-      if (targetUrl.pathname === window.location.pathname && !targetUrl.search) return;
+      if (targetUrl.pathname === window.location.pathname) return;
+      if (isSameWorkLightboxTransition(targetUrl.pathname, window.location.pathname)) return;
 
       clearTimers();
       setPaletteIdx(nextPaletteIndex());
@@ -120,7 +136,10 @@ export function ReloadingCurtain() {
       return;
     }
     if (prevPathRef.current === pathname) return;
+    const prevPath = prevPathRef.current;
     prevPathRef.current = pathname;
+
+    if (isSameWorkLightboxTransition(prevPath, pathname)) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("idle");

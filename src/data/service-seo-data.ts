@@ -30,11 +30,11 @@ export interface ServiceSeoDetails {
 
 export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
   "signage-led-displays": {
-    seoTitle: "LED Sign Boards & Illuminated Signage in Bengaluru | Ultimate Graphics",
+    seoTitle: "LED Sign Boards, Glow Signs & Illuminated Signage in Bengaluru | Ultimate Graphics",
     seoDescription:
-      "Custom front-lit, halo-lit 3D channel letters, LED cabinet boards, and flex neon signage fabricated and installed in Bengaluru by Ultimate Graphics.",
+      "Custom front-lit, halo-lit 3D channel letters, LED glow sign boards, ACP LED boards, and flex neon signage fabricated and installed in Bengaluru.",
     keywords:
-      "LED sign board Bengaluru, 3D channel letters Bengaluru, illuminated storefront signage, halo lit sign board, acrylic neon sign JP Nagar",
+      "LED sign board Bengaluru, glow sign board Bengaluru, 3D channel letters Bengaluru, ACP LED sign board, illuminated storefront signage, halo lit sign board, acrylic neon sign JP Nagar",
     heroTag: "CHANNEL LETTERS · CABINET SIGNS · LED NEON",
     turnaround: "5 – 8 working days",
     durability: "IP67 waterproof LEDs · 2-year electrical warranty",
@@ -242,11 +242,11 @@ export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
     ],
   },
   "custom-signage-fabrication": {
-    seoTitle: "Custom Metal & Architectural Signage Fabrication in Bengaluru | Ultimate Graphics",
+    seoTitle: "ACP Cladding, Metal Fabrication & Custom Signage in Bengaluru | Ultimate Graphics",
     seoDescription:
-      "Bespoke ACP cladding, brushed stainless steel & brass 3D letters, pylon totems, and engraved plaques fabricated in Bengaluru.",
+      "Bespoke ACP cladding, ACP storefront elevation, brushed stainless steel & brass 3D letters, MS frames, pylon totems, and metal signage fabricated in Bengaluru.",
     keywords:
-      "custom signage fabrication Bengaluru, brushed steel letters, brass nameplates Bengaluru, ACP sign board, pylon totem signage",
+      "ACP cladding Bengaluru, ACP sign board Bengaluru, metal fabrication signage, brushed steel letters, brass nameplates Bengaluru, MS frame signage, pylon totem signage",
     heroTag: "METAL LETTERS · ACP CLADDING · PYLONS",
     turnaround: "6 – 10 working days",
     durability: "Architectural 304 SS, aluminum, brass & exterior ACP",

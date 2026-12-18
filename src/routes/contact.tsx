@@ -1,22 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Clock, Copy, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { EnquiryForm, PageHero, SiteLayout } from "@/components/SiteLayout";
+import { SocialLinks } from "@/components/SocialLinks";
 import { useCmsData } from "@/lib/cms-context";
+import { buildBreadcrumbSchema, buildFaqSchema, buildPageHead, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Let's Talk | Ultimate Graphics — JP Nagar 9th Phase, Bengaluru" },
-      {
-        name: "description",
-        content:
-          "Start a signage, printing, vehicle branding, or fabrication project with Ultimate Graphics in Bengaluru. Call 080500 93019 or enquire on WhatsApp.",
-      },
-      { property: "og:url", content: "https://ultimategraphics.netlify.app/contact" },
-    ],
-    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/contact" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Let's Talk | Ultimate Graphics — JP Nagar 9th Phase, Bengaluru",
+      description:
+        "Start a signage, printing, vehicle branding, ACP cladding, or metal fabrication project with Ultimate Graphics in Bengaluru. Call 080500 96486 or email ultimategraphics93@gmail.com.",
+      path: "/contact",
+      keywords:
+        "contact Ultimate Graphics Bengaluru, signage quote JP Nagar, LED board price Bengaluru, vehicle branding quote, ACP cladding contractor Bengaluru",
+    }),
   component: ContactPage,
 });
 
@@ -40,10 +39,11 @@ const quoteChecklist = [
 
 function ContactPage() {
   const { contact, services } = useCmsData();
+  const contactEmail = contact.email || "ultimategraphics93@gmail.com";
   const [selectedService, setSelectedService] = useState(services[0]?.title ?? "");
-  const [copied, setCopied] = useState<"address" | "phone" | null>(null);
+  const [copied, setCopied] = useState<"address" | "phone" | "email" | null>(null);
 
-  const copyText = async (text: string, kind: "address" | "phone") => {
+  const copyText = async (text: string, kind: "address" | "phone" | "email") => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(kind);
@@ -53,8 +53,32 @@ function ContactPage() {
     }
   };
 
+  const contactPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Ultimate Graphics — Bengaluru",
+    url: `${SITE_URL}/contact`,
+    mainEntity: { "@id": `${SITE_URL}/#localbusiness` },
+  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+  const faqSchema = buildFaqSchema(
+    quoteChecklist.map((item) => ({
+      question: `What should I share about ${item.title.toLowerCase()} for a signage quote?`,
+      answer: item.copy,
+    })),
+  );
+
   return (
     <SiteLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([contactPageSchema, breadcrumbSchema, faqSchema]),
+        }}
+      />
       <PageHero
         kickerLeft="06 / LET'S TALK"
         kickerRight="HAVE A PROJECT IN MIND?"
@@ -101,6 +125,15 @@ function ContactPage() {
             <strong>JP Nagar 9th Phase</strong>
             <p>Site visits &amp; installations across Bengaluru.</p>
           </div>
+
+          <a className="contact-quick-card" href={`mailto:${contactEmail}`}>
+            <div className="contact-quick-top">
+              <span>04 / EMAIL</span>
+              <Mail size={16} />
+            </div>
+            <strong>{contactEmail}</strong>
+            <p>Send artwork files, specs, or RFQ documents.</p>
+          </a>
         </div>
 
         <div className="contact-layout contact-page-layout">
@@ -187,6 +220,31 @@ function ContactPage() {
               </div>
             </div>
 
+            <div className="contact-detail">
+              <span>EMAIL US</span>
+              <p>{contactEmail}</p>
+              <div className="contact-detail-actions">
+                <a className="directions-link" href={`mailto:${contactEmail}`}>
+                  Send email <ArrowUpRight size={15} />
+                </a>
+                <button
+                  type="button"
+                  className="copy-address-btn"
+                  onClick={() => copyText(contactEmail, "email")}
+                >
+                  {copied === "email" ? (
+                    <>
+                      <Check size={13} /> Email copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} /> Copy email
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
             <div className="contact-map-frame">
               <iframe
                 title="Ultimate Graphics Bengaluru Location"
@@ -195,6 +253,8 @@ function ContactPage() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+
+            <SocialLinks variant="contact" />
           </div>
         </div>
       </section>

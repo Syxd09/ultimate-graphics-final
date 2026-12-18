@@ -3,6 +3,8 @@ import { ArrowUpRight, Check, ChevronDown, Menu, MessageCircle, Phone, X } from 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import ugFooterLogo from "@/assets/ug-footer-logo.png";
 import ugIcon from "@/assets/ug-icon.png";
+import { InnerHeroGif } from "@/components/InnerHeroGif";
+import { SocialLinks } from "@/components/SocialLinks";
 import { contactInfo, services } from "@/data/site-data";
 import { submitLeadFn } from "@/lib/admin-fns";
 import { useCmsData } from "@/lib/cms-context";
@@ -17,6 +19,7 @@ const navItems = [
 ];
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const { contact } = useCmsData();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -100,7 +103,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <main className="site-shell" id="top">
+    <div className="site-shell" id="top">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
         <div className="brand-group">
           <Link
@@ -183,14 +189,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </Link>
       </nav>
 
-      <div key={pathname} ref={pageRef} className="page-enter">
+      <main id="main-content" key={pathname} ref={pageRef} className="page-enter">
         {children}
-      </div>
+      </main>
 
       <footer className="site-footer">
         <div className="footer-main">
           <Link className="footer-logo" to="/" aria-label="Ultimate Graphics home">
-            <img src={ugFooterLogo} alt="Ultimate Graphics" loading="lazy" />
+            <img src={ugFooterLogo} alt="Ultimate Graphics" loading="lazy" decoding="async" />
           </Link>
           <p>
             WE CREATE.
@@ -216,24 +222,30 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} ULTIMATE GRAPHICS</span>
           <span>SIGNAGE / PRINTING / BRANDING / FABRICATION</span>
-          <a href={`tel:${contactInfo.phone}`}>{contactInfo.phoneDisplay}</a>
+          <a href={`mailto:${contact.email || contactInfo.email}`}>
+            {contact.email || contactInfo.email}
+          </a>
+          <a href={`tel:${contact.phone || contactInfo.phone}`}>
+            {contact.phoneDisplay || contactInfo.phoneDisplay}
+          </a>
+          <SocialLinks variant="footer" />
         </div>
       </footer>
 
       <div className="mobile-action-bar" aria-label="Quick contact actions">
-        <a className="mobile-action-call" href={`tel:${contactInfo.phone}`}>
+        <a className="mobile-action-call" href={`tel:${contact.phone || contactInfo.phone}`}>
           <Phone size={15} /> Call now
         </a>
         <a
           className="mobile-action-wa"
-          href={`https://wa.me/${contactInfo.whatsappNumber}`}
+          href={`https://wa.me/${contact.whatsappNumber || contactInfo.whatsappNumber}`}
           target="_blank"
           rel="noreferrer"
         >
           <MessageCircle size={15} /> WhatsApp
         </a>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -248,6 +260,7 @@ export function PageHero({ kickerLeft, kickerRight, title, lead }: PageHeroProps
   return (
     <section className="inner-hero">
       <div className="inner-hero-grain" aria-hidden="true" />
+      <InnerHeroGif />
       <div className="inner-hero-inner">
         <div className="section-kicker light">
           <span>{kickerLeft}</span>

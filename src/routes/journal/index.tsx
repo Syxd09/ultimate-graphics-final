@@ -3,20 +3,18 @@ import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { PageHero, SiteLayout } from "@/components/SiteLayout";
 import { useCmsData } from "@/lib/cms-context";
+import { buildBreadcrumbSchema, buildPageHead, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/journal/")({
-  head: () => ({
-    meta: [
-      { title: "Journal & Signage Guides | Ultimate Graphics — Bengaluru" },
-      {
-        name: "description",
-        content:
-          "Practical guides on LED signage, vehicle wraps, CNC & laser-cut letters, and storefront visibility from Ultimate Graphics in Bengaluru.",
-      },
-      { property: "og:url", content: "https://ultimategraphics.netlify.app/journal" },
-    ],
-    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/journal" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Journal & Signage Guides | Ultimate Graphics — Bengaluru",
+      description:
+        "Practical guides on LED signage, ACP cladding, vehicle wraps, CNC & laser-cut letters, and storefront visibility from Ultimate Graphics in Bengaluru.",
+      path: "/journal",
+      keywords:
+        "signage guide Bengaluru, LED board buying guide, vehicle wrap durability India, CNC vs laser cutting signage, storefront letter size guide",
+    }),
   component: JournalIndexPage,
 });
 
@@ -30,8 +28,24 @@ function JournalIndexPage() {
       ? journalPosts
       : journalPosts.filter((post) => post.category === activeCategory);
 
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Journal", path: "/journal" },
+  ]);
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Ultimate Graphics Journal — Signage & Fabrication Guides",
+    url: `${SITE_URL}/journal`,
+    publisher: { "@id": `${SITE_URL}/#localbusiness` },
+  };
+
   return (
     <SiteLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, blogSchema]) }}
+      />
       <PageHero
         kickerLeft="07 / JOURNAL & GUIDES"
         kickerRight="SHOP-FLOOR NOTES"

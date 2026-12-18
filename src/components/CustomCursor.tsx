@@ -36,12 +36,14 @@ export function CustomCursor() {
 
     const resolveMode = (target: EventTarget | null): CursorMode => {
       if (!(target instanceof Element)) return "default";
-      if (target.closest(".project-card, [data-cursor='view']")) {
+      if (
+        target.closest(".project-card, .service-detail-card, .service-row, [data-cursor='view']")
+      ) {
         return "view";
       }
       if (
         target.closest(
-          "a, button, [role='button'], .service-row, .capability-item, .process-step, [data-cursor='hover']",
+          "a, button, [role='button'], .capability-item, .process-step, [data-cursor='hover']",
         )
       ) {
         return "hover";

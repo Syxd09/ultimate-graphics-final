@@ -4,38 +4,26 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import ugIcon from "@/assets/ug-icon.png";
 import ugWordmark from "@/assets/ug-wordmark.png";
+import { InnerHeroGif } from "@/components/InnerHeroGif";
+import { ProjectCardMedia } from "@/components/ProjectCardMedia";
+import { getProjectMedia, ProjectLightbox } from "@/components/ProjectLightbox";
 import { EnquiryForm, SiteLayout } from "@/components/SiteLayout";
+import { SocialLinks } from "@/components/SocialLinks";
+import type { CmsProjectItem } from "@/data/cms-types";
 import { capabilities as defaultCapabilities, services as defaultServices } from "@/data/site-data";
 import { useCmsData } from "@/lib/cms-context";
+import { buildFaqSchema, buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Ultimate Graphics Bengaluru | Signage, Printing & Fabrication" },
-      {
-        name: "description",
-        content:
-          "Ultimate Graphics creates custom signage, illuminated displays, vehicle branding, flex and vinyl printing, CNC and laser-cut signage in Bengaluru. 16 years of experience. Call 080500 93019.",
-      },
-      {
-        name: "keywords",
-        content:
-          "signage Bengaluru, LED sign boards Bengaluru, vehicle branding, flex printing, vinyl printing, CNC signage, laser cut letters, sign fabrication JP Nagar",
-      },
-      { property: "og:title", content: "Ultimate Graphics | We create, we illuminate." },
-      {
-        property: "og:description",
-        content:
-          "Signage, printing, branding and fabrication in Bengaluru. 16 years of hands-on experience.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://ultimategraphics.netlify.app/" },
-      { property: "og:image", content: "https://ultimategraphics.netlify.app/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://ultimategraphics.netlify.app/og-image.jpg" },
-    ],
-    links: [{ rel: "canonical", href: "https://ultimategraphics.netlify.app/" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Ultimate Graphics Bengaluru | LED Sign Boards, ACP Cladding & Printing",
+      description:
+        "Custom LED sign boards, ACP cladding, metal fabrication, 3D channel letters, vehicle branding, flex & vinyl printing in JP Nagar, Bengaluru. 16+ yrs experience. Call 080500 96486.",
+      path: "/",
+      keywords:
+        "signage Bengaluru, LED sign boards Bengaluru, ACP cladding Bengaluru, ACP sign board, metal fabrication signage, 3D channel letters, glow sign board, vehicle branding Bengaluru, flex printing, vinyl printing, frosted glass film, CNC routing, laser cut letters, billboard hoardings JP Nagar",
+    }),
   component: HomePage,
 });
 
@@ -43,6 +31,8 @@ function HomePage() {
   const cms = useCmsData();
   const { hero, about, contact, projects, services, capabilities, processSteps } = cms;
   const [localTime, setLocalTime] = useState("");
+  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
+  const [activeProject, setActiveProject] = useState<CmsProjectItem | null>(null);
 
   useEffect(() => {
     const updateClock = () => {
@@ -63,8 +53,31 @@ function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
 
+  const homeFaqSchema = buildFaqSchema([
+    {
+      question:
+        "What signage and fabrication services does Ultimate Graphics provide in Bengaluru?",
+      answer:
+        "Ultimate Graphics provides LED sign boards, 3D acrylic and stainless steel channel letters, ACP cladding, custom metal fabrication, CNC routing, laser cutting, vehicle branding and fleet wraps, flex printing, vinyl printing, decals, and outdoor billboard hoardings.",
+    },
+    {
+      question: "Where is Ultimate Graphics located and which areas do you serve?",
+      answer:
+        "Our workshop is in Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase, Bengaluru 560108. We serve businesses across Bengaluru and Karnataka including Jayanagar, Koramangala, Indiranagar, HSR Layout, Electronic City, Whitefield, and Peenya.",
+    },
+    {
+      question: "How do I get a signage quote or book a site measurement?",
+      answer:
+        "Call or WhatsApp +91 80500 96486, email ultimategraphics93@gmail.com, or submit the enquiry form with your site photo, approximate width/height, and lit or non-lit preference.",
+    },
+  ]);
+
   return (
     <SiteLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
+      />
       <section className="hero hero-studio" aria-labelledby="hero-title">
         <video
           className="hero-video"
@@ -95,20 +108,36 @@ function HomePage() {
             <p className="hero-frame-kicker">{hero.kicker}</p>
             <div className="hero-frame-title">
               <h1 id="hero-title" className="hero-wordmark-heading">
+                <span className="sr-only">
+                  Ultimate Graphics — Custom Signage, LED Sign Boards, ACP Cladding, Metal
+                  Fabrication &amp; Printing in Bengaluru
+                </span>
                 <img
                   src={ugWordmark}
                   alt={`${hero.title} ${hero.subtitle}`}
                   className="hero-wordmark-img"
                   width={1024}
                   height={178}
+                  decoding="async"
+                  fetchPriority="high"
                 />
               </h1>
             </div>
 
             <div className="hero-frame-mid">
               <p className="hero-frame-manifesto">
-                {hero.manifestoLead} <strong>{hero.manifestoBold1}</strong> {hero.manifestoMid}{" "}
-                <strong>{hero.manifestoBold2}</strong>
+                {hero.manifestoLead} <strong>{hero.manifestoBold1}</strong>{" "}
+                {hero.manifestoMid === "16 YEARS OF HANDS-ON WORK" &&
+                hero.manifestoBold2 === "BUILT TO STAND OUT DAY AND NIGHT." ? (
+                  <>
+                    16 YEARS OF HANDS-ON WORK ACROSS LED BOARDS, ACP CLADDING, RETAIL GRAPHICS &amp;
+                    FLEET BRANDING — <strong>BUILT IN-HOUSE TO STAND OUT DAY AND NIGHT.</strong>
+                  </>
+                ) : (
+                  <>
+                    {hero.manifestoMid} <strong>{hero.manifestoBold2}</strong>
+                  </>
+                )}
               </p>
 
               <div className="hero-founder">
@@ -133,11 +162,18 @@ function HomePage() {
             </svg>
 
             <div className="hero-frame-disciplines">
-              <span>{hero.disciplines[0]}</span>
-              <i>/</i>
-              <span>{hero.disciplines[1]}</span>
-              <i>/</i>
-              <span>{hero.disciplines[2]}</span>
+              {(hero.disciplines.length === 3 &&
+              hero.disciplines[0] === "SIGNAGE" &&
+              hero.disciplines[1] === "PRINTING" &&
+              hero.disciplines[2] === "FABRICATION"
+                ? ["SIGNAGE", "PRINTING", "BRANDING", "FABRICATION"]
+                : hero.disciplines
+              ).map((item, idx) => (
+                <span key={item} style={{ display: "contents" }}>
+                  {idx > 0 ? <i>/</i> : null}
+                  <span>{item}</span>
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -158,7 +194,7 @@ function HomePage() {
 
           <div className="hero-hud-right">
             <div className="hero-hud-badge">
-              <img src={ugIcon} alt="" width={26} height={26} />
+              <InnerHeroGif className="" alt="" width={26} height={26} />
               <div className="hero-hud-badge-copy">
                 <strong>{hero.badgeTitle.replace(/®/g, "")}</strong>
                 <span>{hero.badgeSubtitle}</span>
@@ -239,26 +275,49 @@ function HomePage() {
           </div>
         </div>
         <div className="project-grid">
-          {projects.map((project, i) => (
-            <article className={`project-card project-${project.size}`} key={project.title}>
-              <Link to="/work" className="project-image-link">
+          {projects.map((project, i) => {
+            const media = getProjectMedia(project);
+            const videoCount = media.filter((m) => m.type === "video").length;
+            return (
+              <article
+                className={`project-card project-${project.size} is-interactive`}
+                key={project.id || project.title}
+                onMouseEnter={() => setHoveredProjectId(project.id)}
+                onMouseLeave={() =>
+                  setHoveredProjectId((prev) => (prev === project.id ? null : prev))
+                }
+                onClick={() => setActiveProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveProject(project);
+                  }
+                }}
+              >
                 <div className="project-image">
-                  <img src={project.image} alt={project.alt} loading="lazy" />
+                  <ProjectCardMedia project={project} isHovered={hoveredProjectId === project.id} />
                   <span className="project-index">0{i + 1}</span>
+                  {media.length > 1 || videoCount > 0 ? (
+                    <div className="project-media-badges">
+                      <span>{media.length} MEDIA</span>
+                    </div>
+                  ) : null}
                   <span className="project-open">
                     <ArrowUpRight size={19} />
                   </span>
                 </div>
-              </Link>
-              <div className="project-meta">
-                <div>
-                  <h3>{project.title}</h3>
-                  <p>{project.category}</p>
+                <div className="project-meta">
+                  <div>
+                    <h3>{project.title}</h3>
+                    <p>{project.category}</p>
+                  </div>
+                  <span>{project.year}</span>
                 </div>
-                <span>{project.year}</span>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -423,6 +482,12 @@ function HomePage() {
               </a>
             </div>
             <div className="contact-detail">
+              <span>EMAIL US</span>
+              <a href={`mailto:${contact.email || "ultimategraphics93@gmail.com"}`}>
+                {contact.email || "ultimategraphics93@gmail.com"} <ArrowUpRight size={15} />
+              </a>
+            </div>
+            <div className="contact-detail">
               <span>VISIT US</span>
               <p>{contact.address}</p>
               <a
@@ -438,9 +503,11 @@ function HomePage() {
               <span>BASED IN</span>
               <p>{contact.shortLocation}</p>
             </div>
+            <SocialLinks variant="contact" />
           </div>
         </div>
       </section>
+      <ProjectLightbox project={activeProject} onClose={() => setActiveProject(null)} />
     </SiteLayout>
   );
 }

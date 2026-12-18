@@ -93,10 +93,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Custom signage, LED displays, vehicle branding, flex and vinyl printing, CNC and laser-cut signage in Bengaluru. 16 years of experience.",
       },
       { name: "author", content: "Ultimate Graphics" },
-      { property: "og:title", content: "Ultimate Graphics | We create, we illuminate." },
+      { name: "theme-color", content: "#000000" },
+      { name: "geo.region", content: "IN-KA" },
+      { name: "geo.placename", content: "Bengaluru" },
+      { name: "geo.position", content: "12.8667;77.5833" },
+      { name: "ICBM", content: "12.8667, 77.5833" },
+      { property: "og:locale", content: "en_IN" },
+      {
+        property: "og:title",
+        content: "Ultimate Graphics | Signage, ACP Cladding, LED Boards & Printing — Bengaluru",
+      },
       {
         property: "og:description",
-        content: "Signage, printing, branding and fabrication in Bengaluru, India.",
+        content:
+          "LED sign boards, ACP cladding, metal fabrication, 3D channel letters, vehicle wraps, flex & vinyl printing in JP Nagar, Bengaluru.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Ultimate Graphics" },
@@ -105,8 +115,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: "https://ultimategraphics.netlify.app/og-image.jpg" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      },
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLMs.txt" },
     ],
   }),
   shellComponent: RootShell,
@@ -117,30 +136,102 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Ultimate Graphics",
-  url: "https://ultimategraphics.netlify.app",
-  image: "https://ultimategraphics.netlify.app/og-image.jpg",
-  telephone: "+918050093019",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase",
-    addressLocality: "Bengaluru",
-    addressRegion: "Karnataka",
-    postalCode: "560108",
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 12.8667,
-    longitude: 77.5833,
-  },
-  openingHoursSpecification: [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "09:30",
-      closes: "19:30",
+      "@type": "WebSite",
+      "@id": "https://ultimategraphics.netlify.app/#website",
+      url: "https://ultimategraphics.netlify.app",
+      name: "Ultimate Graphics",
+      description:
+        "Custom signage, LED sign boards, ACP cladding, metal fabrication, vehicle branding, and flex & vinyl printing in Bengaluru.",
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://ultimategraphics.netlify.app/#localbusiness",
+      name: "Ultimate Graphics",
+      foundingDate: "2010",
+      founder: {
+        "@type": "Person",
+        name: "Syed Matheen",
+      },
+      description:
+        "Signage, LED sign boards, ACP cladding, metal fabrication, 3D channel letters, CNC & laser cutting, vehicle branding, and large-format flex & vinyl printing in Bengaluru.",
+      url: "https://ultimategraphics.netlify.app",
+      image: "https://ultimategraphics.netlify.app/og-image.jpg",
+      telephone: "+918050096486",
+      email: "ultimategraphics93@gmail.com",
+      priceRange: "₹₹",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase",
+        addressLocality: "Bengaluru",
+        addressRegion: "Karnataka",
+        postalCode: "560108",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 12.8667,
+        longitude: 77.5833,
+      },
+      areaServed: [
+        { "@type": "City", name: "Bengaluru" },
+        { "@type": "State", name: "Karnataka" },
+      ],
+      knowsAbout: [
+        "Signage",
+        "LED Sign Boards",
+        "ACP Cladding",
+        "Metal Fabrication",
+        "3D Channel Letters",
+        "CNC Routing",
+        "Laser Cutting",
+        "Vehicle Branding & Wraps",
+        "Flex Printing",
+        "Vinyl Printing",
+        "Outdoor Hoardings & Billboards",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Signage, Printing & Fabrication Services",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Signage & LED Displays" } },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Custom Signage Fabrication & ACP Cladding",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "CNC & Laser-Cut Signage" },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "Vehicle Branding & Wraps" },
+          },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Flex Printing" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Vinyl Printing" } },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "Graphics, Decals & Displays" },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: "Billboard & Outdoor Advertising" },
+          },
+        ],
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "09:30",
+          closes: "19:30",
+        },
+      ],
     },
   ],
 };

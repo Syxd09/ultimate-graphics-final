@@ -1,9 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { InnerHeroGif } from "@/components/InnerHeroGif";
 import { SiteLayout } from "@/components/SiteLayout";
 import { getJournalPost } from "@/data/journal-data";
 import { getPublicCmsFn } from "@/lib/admin-fns";
 import { useCmsData } from "@/lib/cms-context";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ params }) => {
@@ -20,19 +22,16 @@ export const Route = createFileRoute("/journal/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Article | Ultimate Graphics" }] };
-    const url = `https://ultimategraphics.netlify.app/journal/${loaderData.slug}`;
+    const head = buildPageHead({
+      title: `${loaderData.title} | Ultimate Graphics`,
+      description: loaderData.excerpt,
+      path: `/journal/${loaderData.slug}`,
+      keywords: `${loaderData.category}, signage Bengaluru, Ultimate Graphics journal`,
+      type: "article",
+    });
     return {
-      meta: [
-        { title: `${loaderData.title} | Ultimate Graphics` },
-        { name: "description", content: loaderData.excerpt },
-        { property: "og:type", content: "article" },
-        { property: "og:title", content: loaderData.title },
-        { property: "og:description", content: loaderData.excerpt },
-        { property: "og:url", content: url },
-        { property: "article:published_time", content: loaderData.publishedAt },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: url }],
+      ...head,
+      meta: [...head.meta, { property: "article:published_time", content: loaderData.publishedAt }],
     };
   },
   component: JournalArticlePage,
@@ -78,6 +77,7 @@ function JournalArticlePage() {
 
       <section className="inner-hero">
         <div className="inner-hero-grain" aria-hidden="true" />
+        <InnerHeroGif />
         <div className="inner-hero-inner">
           <div className="section-kicker light">
             <span>{post.category.toUpperCase()}</span>
