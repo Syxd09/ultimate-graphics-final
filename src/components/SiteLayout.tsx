@@ -205,10 +205,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               decoding="async"
             />
           </Link>
-          <p>
+          <p className="footer-tagline">
             WE CREATE.
             <br />
-            WE ILLUMINATE.
+            <span className="footer-illuminate">WE ILLUMINATE.</span>
           </p>
           <button type="button" className="footer-top" onClick={scrollToTop}>
             BACK TO TOP <ArrowUpRight size={15} />

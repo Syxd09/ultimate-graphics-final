@@ -1041,6 +1041,55 @@ button {
   letter-spacing: -0.02em;
   margin: 0;
 }
+.footer-illuminate {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #31d6e8 0%,
+    #3977ff 18%,
+    #8d4dff 36%,
+    #ec3e9c 54%,
+    #ff4f4f 72%,
+    #ff9b36 88%,
+    #31d6e8 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    footerGradientShift 5s linear infinite,
+    footerNeonPulse 3.2s ease-in-out infinite;
+  transition: filter 0.3s ease;
+}
+.footer-tagline:hover .footer-illuminate {
+  filter: drop-shadow(0 0 12px rgba(236, 62, 156, 0.7))
+    drop-shadow(0 0 22px rgba(49, 214, 232, 0.45));
+}
+@keyframes footerGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+@keyframes footerNeonPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(236, 62, 156, 0.35))
+      drop-shadow(0 0 12px rgba(57, 119, 255, 0.22));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(236, 62, 156, 0.65))
+      drop-shadow(0 0 18px rgba(255, 155, 54, 0.4));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-illuminate {
+    animation: none;
+  }
+}
 .footer-top {
   display: flex;
   align-items: center;
