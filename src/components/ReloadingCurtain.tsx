@@ -84,7 +84,7 @@ export function ReloadingCurtain() {
     doneTimerRef.current = window.setTimeout(() => {
       setPhase("idle");
       isInitialLoad.current = false;
-    }, 520);
+    }, 1120);
 
     return clearTimers;
   }, []);
@@ -155,7 +155,7 @@ export function ReloadingCurtain() {
 
     doneTimerRef.current = window.setTimeout(() => {
       setPhase("idle");
-    }, 1050);
+    }, 1200);
   }, [pathname]);
 
   if (phase === "idle" || pathname.startsWith("/admin")) return null;
