@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Phone } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import ugIcon from "@/assets/ug-icon.png";
-import ugWordmark from "@/assets/ug-wordmark.png";
+import ugWordmark from "@/assets/ug-wordmark.webp";
 import { InnerHeroGif } from "@/components/InnerHeroGif";
 import { ProjectCardMedia } from "@/components/ProjectCardMedia";
 import { getProjectMedia, ProjectLightbox } from "@/components/ProjectLightbox";
@@ -33,6 +33,19 @@ function HomePage() {
   const [localTime, setLocalTime] = useState("");
   const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
   const [activeProject, setActiveProject] = useState<CmsProjectItem | null>(null);
+  const [videoSrc, setVideoSrc] = useState<string | undefined>(undefined);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const timer = window.setTimeout(() => {
+      setVideoSrc("/assets/ug-background-video.mp4");
+      window.requestAnimationFrame(() => {
+        void videoRef.current?.play().catch(() => {});
+      });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -80,8 +93,9 @@ function HomePage() {
       />
       <section className="hero hero-studio" aria-labelledby="hero-title">
         <video
+          ref={videoRef}
           className="hero-video"
-          src="/assets/ug-background-video.mp4"
+          src={videoSrc}
           autoPlay
           muted
           loop
@@ -124,8 +138,8 @@ function HomePage() {
                   src={ugWordmark}
                   alt={`${hero.title} ${hero.subtitle}`}
                   className="hero-wordmark-img"
-                  width={1024}
-                  height={178}
+                  width={760}
+                  height={132}
                   decoding="async"
                   fetchPriority="high"
                 />

@@ -61,18 +61,22 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     );
 
     const viewportBottom = window.innerHeight * 0.96;
-    const pending: HTMLElement[] = [];
+    const pending: Array<{ el: HTMLElement; delay: string }> = [];
 
+    // Batch all layout reads before DOM writes to avoid forced reflows
     targets.forEach((el, index) => {
       const rect = el.getBoundingClientRect();
       if (rect.top > viewportBottom) {
-        el.dataset["reveal"] = "pending";
-        el.style.transitionDelay = `${(index % 4) * 55}ms`;
-        pending.push(el);
+        pending.push({ el, delay: `${(index % 4) * 55}ms` });
       }
     });
 
     if (pending.length === 0) return;
+
+    pending.forEach(({ el, delay }) => {
+      el.dataset["reveal"] = "pending";
+      el.style.transitionDelay = delay;
+    });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -87,11 +91,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
     );
 
-    pending.forEach((el) => observer.observe(el));
+    pending.forEach(({ el }) => observer.observe(el));
 
     return () => {
       observer.disconnect();
-      pending.forEach((el) => {
+      pending.forEach(({ el }) => {
         delete el.dataset["reveal"];
         el.style.transitionDelay = "";
       });
