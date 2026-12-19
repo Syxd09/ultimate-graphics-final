@@ -9,14 +9,14 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import dimensionalImage from "@/assets/dimensional-sign-project.jpg";
-import neonImage from "@/assets/neon-sign-project.jpg";
+import dimensionalImage from "@/assets/dimensional-sign-project.webp";
+import neonImage from "@/assets/neon-sign-project.webp";
 import serviceBillboardImage from "@/assets/service-billboard-outdoor.jpg";
 import serviceCncLaserImage from "@/assets/service-cnc-laser.jpg";
 import serviceDecalsImage from "@/assets/service-decals-displays.jpg";
 import serviceFlexImage from "@/assets/service-flex-printing.jpg";
 import serviceVinylImage from "@/assets/service-vinyl-printing.jpg";
-import vehicleImage from "@/assets/vehicle-branding-project.jpg";
+import vehicleImage from "@/assets/vehicle-branding-project.webp";
 
 export const contactInfo = {
   phone: "+918050096486",

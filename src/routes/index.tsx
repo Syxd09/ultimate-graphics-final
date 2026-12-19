@@ -86,8 +86,8 @@ function HomePage() {
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/og-image.jpg"
+          preload="none"
+          poster="/og-poster.webp"
           aria-hidden="true"
         >
           <track
@@ -95,7 +95,6 @@ function HomePage() {
             src="/assets/hero-captions.vtt"
             srcLang="en"
             label="Background workshop visuals"
-            default
           />
         </video>
         <div className="hero-overlay" />

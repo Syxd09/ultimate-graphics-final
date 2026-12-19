@@ -79,12 +79,12 @@ export function ReloadingCurtain() {
 
     wipeTimerRef.current = window.setTimeout(() => {
       setPhase("wiping");
-    }, 180);
+    }, 90);
 
     doneTimerRef.current = window.setTimeout(() => {
       setPhase("idle");
       isInitialLoad.current = false;
-    }, 1100);
+    }, 820);
 
     return clearTimers;
   }, []);

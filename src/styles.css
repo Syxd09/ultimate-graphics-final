@@ -54,6 +54,9 @@
   left: 12px;
   top: 12px;
 }
+video.hero-video::-webkit-media-text-track-display {
+  display: none !important;
+}
 svg.lucide-arrow-up-right,
 svg.lucide-arrow-right,
 svg.lucide-arrow-left {
@@ -1834,7 +1837,7 @@ button {
   bottom: 0;
   width: clamp(260px, 30vw, 440px);
   height: auto;
-  opacity: 0.12;
+  opacity: 0.5;
   transform: translateY(20%);
   mix-blend-mode: screen;
   pointer-events: none;

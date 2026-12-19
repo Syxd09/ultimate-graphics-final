@@ -32,7 +32,7 @@ export default defineConfig(({ command }) => ({
     ...(command === "build"
       ? [
           nitro({
-            preset: "netlify",
+            preset: process.env.VERCEL ? "vercel" : "netlify",
             inlineDynamicImports: true,
           }),
         ]

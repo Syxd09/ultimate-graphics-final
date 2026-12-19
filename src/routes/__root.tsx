@@ -9,14 +9,19 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { CustomCursor } from "../components/CustomCursor";
 import { ReloadingCurtain } from "../components/ReloadingCurtain";
-import { SmoothScroll } from "../components/SmoothScroll";
 import { getPublicCmsFn } from "../lib/admin-fns";
 import { CmsProvider } from "../lib/cms-context";
+
+const LazyCustomCursor = lazy(() =>
+  import("../components/CustomCursor").then((m) => ({ default: m.CustomCursor })),
+);
+const LazySmoothScroll = lazy(() =>
+  import("../components/SmoothScroll").then((m) => ({ default: m.SmoothScroll })),
+);
 
 function NotFoundComponent() {
   return (
@@ -259,6 +264,16 @@ function RootComponent() {
   const cmsData = Route.useLoaderData();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdmin = pathname.startsWith("/admin");
+  const [enableDesktopEnhancements, setEnableDesktopEnhancements] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (finePointer && !reducedMotion) {
+      setEnableDesktopEnhancements(true);
+    }
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -281,8 +296,12 @@ function RootComponent() {
           </defs>
         </svg>
         {!isAdmin ? <ReloadingCurtain /> : null}
-        {!isAdmin ? <SmoothScroll /> : null}
-        {!isAdmin ? <CustomCursor /> : null}
+        {!isAdmin && enableDesktopEnhancements ? (
+          <Suspense fallback={null}>
+            <LazySmoothScroll />
+            <LazyCustomCursor />
+          </Suspense>
+        ) : null}
         <Outlet />
       </CmsProvider>
     </QueryClientProvider>
