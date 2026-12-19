@@ -3502,16 +3502,19 @@ body[data-curtain-state="ready"] .frame-line.left,
 body[data-curtain-state="ready"] .frame-line.right,
 .frame-line.left,
 .frame-line.right {
+  will-change: transform, opacity;
   animation: buildCrosshairH 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
 }
 body[data-curtain-state="ready"] .frame-line.top,
 body[data-curtain-state="ready"] .frame-line.bottom,
 .frame-line.top,
 .frame-line.bottom {
+  will-change: transform, opacity;
   animation: buildCrosshairV 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
 }
 body[data-curtain-state="ready"] .hero-frame,
 .hero-frame {
+  will-change: transform, opacity;
   animation: buildFrame 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
 }
 body[data-curtain-state="ready"] .hero-corner,

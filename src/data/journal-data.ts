@@ -1,6 +1,6 @@
-import dimensionalImage from "@/assets/dimensional-sign-project.jpg";
-import neonImage from "@/assets/neon-sign-project.jpg";
-import vehicleImage from "@/assets/vehicle-branding-project.jpg";
+import dimensionalImage from "@/assets/dimensional-sign-project.webp";
+import neonImage from "@/assets/neon-sign-project.webp";
+import vehicleImage from "@/assets/vehicle-branding-project.webp";
 
 export interface JournalPost {
   slug: string;

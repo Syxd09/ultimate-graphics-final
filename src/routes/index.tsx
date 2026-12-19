@@ -15,15 +15,23 @@ import { useCmsData } from "@/lib/cms-context";
 import { buildFaqSchema, buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    buildPageHead({
+  head: () => {
+    const base = buildPageHead({
       title: "Ultimate Graphics Bengaluru | LED Sign Boards, ACP Cladding & Printing",
       description:
         "Custom LED sign boards, ACP cladding, metal fabrication, 3D channel letters, vehicle branding, flex & vinyl printing in JP Nagar, Bengaluru. 16+ yrs experience. Call 080500 96486.",
       path: "/",
       keywords:
         "signage Bengaluru, LED sign boards Bengaluru, ACP cladding Bengaluru, ACP sign board, metal fabrication signage, 3D channel letters, glow sign board, vehicle branding Bengaluru, flex printing, vinyl printing, frosted glass film, CNC routing, laser cut letters, billboard hoardings JP Nagar",
-    }),
+    });
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        { rel: "preload", as: "image", href: "/og-poster.webp", fetchPriority: "high" },
+      ],
+    };
+  },
   component: HomePage,
 });
 
@@ -38,12 +46,18 @@ function HomePage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+    ).connection;
+    if (conn?.saveData || conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const timer = window.setTimeout(() => {
       setVideoSrc("/assets/ug-background-video.mp4");
       window.requestAnimationFrame(() => {
         void videoRef.current?.play().catch(() => {});
       });
-    }, 1200);
+    }, 2400);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -92,25 +106,36 @@ function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
       />
       <section className="hero hero-studio" aria-labelledby="hero-title">
-        <video
-          ref={videoRef}
-          className="hero-video"
-          src={videoSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster="/og-poster.webp"
+        <img
+          src="/og-poster.webp"
+          alt=""
           aria-hidden="true"
-        >
-          <track
-            kind="captions"
-            src="/assets/hero-captions.vtt"
-            srcLang="en"
-            label="Background workshop visuals"
-          />
-        </video>
+          className="hero-video"
+          width={1280}
+          height={720}
+          fetchPriority="high"
+          decoding="async"
+        />
+        {videoSrc && (
+          <video
+            ref={videoRef}
+            className="hero-video"
+            src={videoSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+          >
+            <track
+              kind="captions"
+              src="/assets/hero-captions.vtt"
+              srcLang="en"
+              label="Background workshop visuals"
+            />
+          </video>
+        )}
         <div className="hero-overlay" />
         <div className="hero-grain" />
 

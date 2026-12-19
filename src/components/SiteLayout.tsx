@@ -54,47 +54,53 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     if (typeof window === "undefined" || !pageRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const targets = Array.from(
-      pageRef.current.querySelectorAll<HTMLElement>(
-        ".intro-grid, .intro-stats > div, .project-card, .service-row, .service-detail-card, .capability-item, .capability-detail-card, .material-card, .process-step, .process-detail-row, .contact-quick-card, .contact-layout, .journal-card",
-      ),
-    );
-
-    const viewportBottom = window.innerHeight * 0.96;
+    const root = pageRef.current;
+    let observer: IntersectionObserver | null = null;
     const pending: Array<{ el: HTMLElement; delay: string }> = [];
 
-    // Batch all layout reads before DOM writes to avoid forced reflows
-    targets.forEach((el, index) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > viewportBottom) {
-        pending.push({ el, delay: `${(index % 4) * 55}ms` });
-      }
+    const rafId = window.requestAnimationFrame(() => {
+      const targets = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          ".intro-grid, .intro-stats > div, .project-card, .service-row, .service-detail-card, .capability-item, .capability-detail-card, .material-card, .process-step, .process-detail-row, .contact-quick-card, .contact-layout, .journal-card",
+        ),
+      );
+
+      const viewportBottom = window.innerHeight * 0.96;
+
+      // Batch all layout reads in a clean animation frame before DOM writes
+      targets.forEach((el, index) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > viewportBottom) {
+          pending.push({ el, delay: `${(index % 4) * 55}ms` });
+        }
+      });
+
+      if (pending.length === 0) return;
+
+      pending.forEach(({ el, delay }) => {
+        el.dataset["reveal"] = "pending";
+        el.style.transitionDelay = delay;
+      });
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target as HTMLElement;
+              el.dataset["reveal"] = "visible";
+              observer?.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
+      );
+
+      pending.forEach(({ el }) => observer?.observe(el));
     });
-
-    if (pending.length === 0) return;
-
-    pending.forEach(({ el, delay }) => {
-      el.dataset["reveal"] = "pending";
-      el.style.transitionDelay = delay;
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            el.dataset["reveal"] = "visible";
-            observer.unobserve(el);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
-    );
-
-    pending.forEach(({ el }) => observer.observe(el));
 
     return () => {
-      observer.disconnect();
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
       pending.forEach(({ el }) => {
         delete el.dataset["reveal"];
         el.style.transitionDelay = "";
