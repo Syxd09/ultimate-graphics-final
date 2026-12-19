@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 const COOKIE_NAME = "ug_admin_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
@@ -6,15 +6,48 @@ const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS = 1000 * 60 * 15; // 15 minutes
 
 const failedAttempts = new Map<string, { count: number; lockedUntil: number }>();
+const bucketAttempts = new Map<string, { count: number; resetAt: number }>();
+
+const globalForAuth = globalThis as typeof globalThis & {
+  __ugEphemeralSecret?: string;
+  __ugWarnedMissingEnv?: boolean;
+};
+
+function getEphemeralSecret(): string {
+  if (!globalForAuth.__ugEphemeralSecret) {
+    globalForAuth.__ugEphemeralSecret = randomBytes(32).toString("hex");
+  }
+  return globalForAuth.__ugEphemeralSecret;
+}
 
 function getAdminCredentials() {
+  const envUser = process.env["ADMIN_USERNAME"]?.trim();
+  const envPass = process.env["ADMIN_PASSWORD"]?.trim();
+  const envSecret = process.env["ADMIN_SESSION_SECRET"]?.trim();
+
+  if (
+    process.env["NODE_ENV"] === "production" &&
+    !process.env["VITEST"] &&
+    (!envPass || !envSecret) &&
+    !globalForAuth.__ugWarnedMissingEnv
+  ) {
+    globalForAuth.__ugWarnedMissingEnv = true;
+    console.warn(
+      "[security] ADMIN_PASSWORD or ADMIN_SESSION_SECRET is not set. Configure both in your hosting environment variables.",
+    );
+  }
+
   return {
-    username: process.env["ADMIN_USERNAME"]?.trim() || "admin",
-    password: process.env["ADMIN_PASSWORD"]?.trim() || "UG@Bengaluru2026!",
-    secret:
-      process.env["ADMIN_SESSION_SECRET"]?.trim() ||
-      "ug-local-dev-session-secret-change-in-production",
+    username: envUser || "admin",
+    password: envPass || "UG@Bengaluru2026!",
+    secret: envSecret || getEphemeralSecret(),
   };
+}
+
+export function normalizeClientIp(rawIp?: string | null): string {
+  if (!rawIp) return "local";
+  const first = rawIp.split(",")[0]?.trim() || "local";
+  return first.slice(0, 64);
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -38,6 +71,24 @@ export function checkRateLimit(key: string): { allowed: boolean; retryAfterSec: 
   if (entry.lockedUntil !== 0 && entry.lockedUntil <= now) {
     failedAttempts.delete(key);
   }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+export function consumeWindowRateLimit(
+  bucketKey: string,
+  maxRequests: number,
+  windowMs: number,
+): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const entry = bucketAttempts.get(bucketKey);
+  if (!entry || entry.resetAt <= now) {
+    bucketAttempts.set(bucketKey, { count: 1, resetAt: now + windowMs });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (entry.count >= maxRequests) {
+    return { allowed: false, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
+  }
+  entry.count += 1;
   return { allowed: true, retryAfterSec: 0 };
 }
 

@@ -11,11 +11,11 @@ import {
 } from "lucide-react";
 import dimensionalImage from "@/assets/dimensional-sign-project.webp";
 import neonImage from "@/assets/neon-sign-project.webp";
-import serviceBillboardImage from "@/assets/service-billboard-outdoor.jpg";
-import serviceCncLaserImage from "@/assets/service-cnc-laser.jpg";
-import serviceDecalsImage from "@/assets/service-decals-displays.jpg";
-import serviceFlexImage from "@/assets/service-flex-printing.jpg";
-import serviceVinylImage from "@/assets/service-vinyl-printing.jpg";
+import serviceBillboardImage from "@/assets/service-billboard-outdoor.webp";
+import serviceCncLaserImage from "@/assets/service-cnc-laser.webp";
+import serviceDecalsImage from "@/assets/service-decals-displays.webp";
+import serviceFlexImage from "@/assets/service-flex-printing.webp";
+import serviceVinylImage from "@/assets/service-vinyl-printing.webp";
 import vehicleImage from "@/assets/vehicle-branding-project.webp";
 
 export const contactInfo = {

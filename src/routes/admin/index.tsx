@@ -38,6 +38,7 @@ import {
   saveCmsDataFn,
   updateLeadFn,
 } from "@/lib/admin-fns";
+import "@/styles-admin.css";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({

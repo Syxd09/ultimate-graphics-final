@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, createElement, useContext, type ReactNode } from "react";
 import { createDefaultCmsData, type CmsData } from "@/data/cms-types";
 
 const defaultCms = createDefaultCmsData();
@@ -11,7 +11,7 @@ export function CmsProvider({
   value?: CmsData | undefined;
   children: ReactNode;
 }) {
-  return <CmsContext.Provider value={value ?? defaultCms}>{children}</CmsContext.Provider>;
+  return createElement(CmsContext.Provider, { value: value ?? defaultCms }, children);
 }
 
 export function useCmsData(): CmsData {

@@ -16,71 +16,8 @@ import {
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import type { CmsProjectItem } from "@/data/cms-types";
-
-export interface ProjectMediaItem {
-  type: "image" | "video";
-  src: string;
-}
-
-export function getProjectMedia(project: CmsProjectItem): ProjectMediaItem[] {
-  const items: ProjectMediaItem[] = [];
-  const seen = new Set<string>();
-
-  const pushUnique = (type: "image" | "video", src?: string) => {
-    const clean = src?.trim();
-    if (!clean || seen.has(`${type}:${clean}`)) return;
-    seen.add(`${type}:${clean}`);
-    items.push({ type, src: clean });
-  };
-
-  pushUnique("image", project.image);
-  for (const img of project.gallery ?? []) {
-    pushUnique("image", img);
-  }
-  for (const vid of project.videos ?? []) {
-    pushUnique("video", vid);
-  }
-
-  return items;
-}
-
-function getEmbedUrl(url: string): string | null {
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname.includes("youtube.com")) {
-      const id = parsed.searchParams.get("v");
-      if (id) return `https://www.youtube.com/embed/${id}`;
-      if (parsed.pathname.startsWith("/shorts/")) {
-        const shortId = parsed.pathname.split("/")[2];
-        if (shortId) return `https://www.youtube.com/embed/${shortId}`;
-      }
-    }
-    if (parsed.hostname === "youtu.be") {
-      const id = parsed.pathname.replace("/", "");
-      if (id) return `https://www.youtube.com/embed/${id}`;
-    }
-    if (parsed.hostname.includes("vimeo.com")) {
-      const id = parsed.pathname.split("/").filter(Boolean)[0];
-      if (id && /^\d+$/.test(id)) return `https://player.vimeo.com/video/${id}`;
-    }
-  } catch {
-    // local path or data URL
-  }
-  return null;
-}
-
-export function getProjectShareUrl(project: CmsProjectItem): string {
-  return `https://ultimategraphics.netlify.app/work/${encodeURIComponent(project.id)}`;
-}
-
-export function buildProjectShareMessage(project: CmsProjectItem, shareUrl: string): string {
-  return [
-    `*${project.title}* — Ultimate Graphics`,
-    `${project.category} · ${project.materials}`,
-    "",
-    shareUrl,
-  ].join("\n");
-}
+import { buildProjectShareMessage, getProjectMedia, getProjectShareUrl } from "@/lib/project-media";
+import { parseVideoEmbedUrl } from "@/lib/validation";
 
 interface ProjectLightboxProps {
   project: CmsProjectItem | null;
@@ -172,7 +109,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
     await handleCopyShare();
   };
 
-  const embedUrl = activeMedia?.type === "video" ? getEmbedUrl(activeMedia.src) : null;
+  const embedUrl = activeMedia?.type === "video" ? parseVideoEmbedUrl(activeMedia.src) : null;
 
   return createPortal(
     <div

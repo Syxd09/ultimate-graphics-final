@@ -303,6 +303,7 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
     phone: "",
     service: defaultService ?? serviceOptions[0]?.title ?? "Signage & LED Displays",
     details: "",
+    website: "",
   });
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -343,6 +344,7 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
         service: enquiry.service,
         details: trimmedDetails,
         source: typeof window !== "undefined" ? window.location.pathname : "/",
+        website: enquiry.website,
       },
     })
       .then(() => setSavedNotice(true))
@@ -356,6 +358,16 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
 
   return (
     <form className="enquiry-form" onSubmit={submitEnquiry}>
+      <input
+        type="text"
+        name="website"
+        value={enquiry.website}
+        onChange={(event) => setEnquiry((v) => ({ ...v, website: event.target.value }))}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+      />
       <div className="enquiry-form-head">
         <span>PROJECT BRIEF</span>
         <span>BENGALURU STUDIO</span>

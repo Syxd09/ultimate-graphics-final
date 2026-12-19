@@ -4,8 +4,10 @@ import type { CmsData, LeadStatus } from "@/data/cms-types";
 import {
   checkRateLimit,
   clearFailedAttempts,
+  consumeWindowRateLimit,
   COOKIE_NAME,
   createSessionToken,
+  normalizeClientIp,
   recordFailedAttempt,
   verifyCredentials,
   verifySessionToken,
@@ -19,6 +21,7 @@ import {
   updateCmsData,
   updateLead,
 } from "@/lib/admin-store.server";
+import { validateCmsPayload, validateLeadInput, validateLeadPatch } from "@/lib/validation";
 
 function requireAdminSession() {
   const token = getCookie(COOKIE_NAME);
@@ -34,14 +37,40 @@ export const getPublicCmsFn = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export const submitLeadFn = createServerFn({ method: "POST" })
-  .inputValidator(
-    (data: { name: string; phone?: string; service: string; details: string; source?: string }) =>
-      data,
+  .validator(
+    (data: {
+      name: string;
+      phone?: string;
+      service: string;
+      details: string;
+      source?: string;
+      website?: string;
+    }) => validateLeadInput(data),
   )
   .handler(async ({ data }) => {
-    if (!data.name?.trim() || !data.details?.trim()) {
-      throw new Error("Name and project details are required.");
+    // Honeypot triggered: silently ignore automated bot submission
+    if (data.website) {
+      return {
+        id: `lead_ok_${Date.now()}`,
+        name: data.name || "Enquiry",
+        phone: "",
+        service: data.service,
+        details: "",
+        source: data.source,
+        status: "New" as const,
+        notes: "",
+        createdAt: new Date().toISOString(),
+      };
     }
+
+    const ip = normalizeClientIp(getRequestIP({ xForwardedFor: true }));
+    const limit = consumeWindowRateLimit(`lead:${ip}`, 5, 15 * 60 * 1000);
+    if (!limit.allowed) {
+      throw new Error(
+        `Too many enquiries sent. Please wait ${Math.ceil(limit.retryAfterSec / 60)} min or call us directly.`,
+      );
+    }
+
     return await addLead(data);
   });
 
@@ -51,9 +80,9 @@ export const getAdminSessionFn = createServerFn({ method: "GET" }).handler(async
 });
 
 export const adminLoginFn = createServerFn({ method: "POST" })
-  .inputValidator((data: { username: string; password: string }) => data)
+  .validator((data: { username: string; password: string }) => data)
   .handler(async ({ data }) => {
-    const ip = getRequestIP({ xForwardedFor: true }) || "local";
+    const ip = normalizeClientIp(getRequestIP({ xForwardedFor: true }));
     const limit = checkRateLimit(ip);
     if (!limit.allowed) {
       return {
@@ -90,7 +119,7 @@ export const getAdminDashboardDataFn = createServerFn({ method: "GET" }).handler
 });
 
 export const saveCmsDataFn = createServerFn({ method: "POST" })
-  .inputValidator((data: CmsData) => data)
+  .validator((data: CmsData) => validateCmsPayload(data))
   .handler(async ({ data }) => {
     requireAdminSession();
     return await updateCmsData(data);
@@ -102,7 +131,7 @@ export const resetCmsDataFn = createServerFn({ method: "POST" }).handler(async (
 });
 
 export const updateLeadFn = createServerFn({ method: "POST" })
-  .inputValidator((data: { id: string; status?: LeadStatus; notes?: string }) => data)
+  .validator((data: { id: string; status?: LeadStatus; notes?: string }) => validateLeadPatch(data))
   .handler(async ({ data }) => {
     requireAdminSession();
     return await updateLead(data.id, {
@@ -112,7 +141,10 @@ export const updateLeadFn = createServerFn({ method: "POST" })
   });
 
 export const deleteLeadFn = createServerFn({ method: "POST" })
-  .inputValidator((data: { id: string }) => data)
+  .validator((data: { id: string }) => {
+    if (!data?.id?.trim()) throw new Error("Lead ID is required.");
+    return { id: data.id.trim().slice(0, 80) };
+  })
   .handler(async ({ data }) => {
     requireAdminSession();
     return await deleteLead(data.id);

@@ -3,6 +3,7 @@ import { ArrowLeft, Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import ugIcon from "@/assets/ug-icon.png";
 import { adminLoginFn, getAdminSessionFn } from "@/lib/admin-fns";
+import "@/styles-admin.css";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({

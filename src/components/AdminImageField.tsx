@@ -1,5 +1,6 @@
 import { Film, Plus, Upload, X } from "lucide-react";
 import { useId, useState, type ChangeEvent } from "react";
+import { isValidHttpUrl } from "@/lib/validation";
 
 interface AdminImageFieldProps {
   label?: string;
@@ -202,6 +203,10 @@ export function AdminVideoListField({
   const addVideoUrl = () => {
     const trimmed = videoUrlInput.trim();
     if (!trimmed) return;
+    if (!isValidHttpUrl(trimmed)) {
+      setError("Please enter a valid http:// or https:// video URL.");
+      return;
+    }
     setError("");
     onChange([...values, trimmed]);
     setVideoUrlInput("");

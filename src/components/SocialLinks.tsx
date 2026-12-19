@@ -1,11 +1,8 @@
 import { useCmsData } from "@/lib/cms-context";
+import { sanitizeHttpUrl } from "@/lib/validation";
 
 function normalizeSocialUrl(raw?: string): string | null {
-  const trimmed = (raw ?? "").trim();
-  if (!trimmed) return null;
-  if (/^javascript:/i.test(trimmed) || /^data:/i.test(trimmed)) return null;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
+  return sanitizeHttpUrl(raw);
 }
 
 function InstagramIcon() {

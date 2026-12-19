@@ -15,6 +15,8 @@ import appCss from "../styles.css?url";
 import { ReloadingCurtain } from "../components/ReloadingCurtain";
 import { getPublicCmsFn } from "../lib/admin-fns";
 import { CmsProvider } from "../lib/cms-context";
+import { sanitizeHttpUrl } from "../lib/validation";
+import type { CmsData } from "../data/cms-types";
 
 const LazyCustomCursor = lazy(() =>
   import("../components/CustomCursor").then((m) => ({ default: m.CustomCursor })),
@@ -135,107 +137,121 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://ultimategraphics.netlify.app/#website",
-      url: "https://ultimategraphics.netlify.app",
-      name: "Ultimate Graphics",
-      description:
-        "Custom signage, LED sign boards, ACP cladding, metal fabrication, vehicle branding, and flex & vinyl printing in Bengaluru.",
-      inLanguage: "en-IN",
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": "https://ultimategraphics.netlify.app/#localbusiness",
-      name: "Ultimate Graphics",
-      foundingDate: "2014",
-      founder: {
-        "@type": "Person",
-        name: "Syed Matheen",
+function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
+  const sameAs = [
+    sanitizeHttpUrl(contact?.instagramUrl),
+    sanitizeHttpUrl(contact?.youtubeUrl),
+    sanitizeHttpUrl(contact?.facebookUrl),
+    sanitizeHttpUrl(contact?.pinterestUrl),
+  ].filter((u): u is string => Boolean(u));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ultimategraphics.netlify.app/#website",
+        url: "https://ultimategraphics.netlify.app",
+        name: "Ultimate Graphics",
+        description:
+          "Custom signage, LED sign boards, ACP cladding, metal fabrication, vehicle branding, and flex & vinyl printing in Bengaluru.",
+        inLanguage: "en-IN",
       },
-      description:
-        "Signage, LED sign boards, ACP cladding, metal fabrication, 3D channel letters, CNC & laser cutting, vehicle branding, and large-format flex & vinyl printing in Bengaluru.",
-      url: "https://ultimategraphics.netlify.app",
-      image: "https://ultimategraphics.netlify.app/og-image.jpg",
-      telephone: "+918050096486",
-      email: "ultimategraphics93@gmail.com",
-      priceRange: "₹₹",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase",
-        addressLocality: "Bengaluru",
-        addressRegion: "Karnataka",
-        postalCode: "560108",
-        addressCountry: "IN",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 12.8667,
-        longitude: 77.5833,
-      },
-      areaServed: [
-        { "@type": "City", name: "Bengaluru" },
-        { "@type": "State", name: "Karnataka" },
-      ],
-      knowsAbout: [
-        "Signage",
-        "LED Sign Boards",
-        "ACP Cladding",
-        "Metal Fabrication",
-        "3D Channel Letters",
-        "CNC Routing",
-        "Laser Cutting",
-        "Vehicle Branding & Wraps",
-        "Flex Printing",
-        "Vinyl Printing",
-        "Outdoor Hoardings & Billboards",
-      ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Signage, Printing & Fabrication Services",
-        itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Signage & LED Displays" } },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Custom Signage Fabrication & ACP Cladding",
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://ultimategraphics.netlify.app/#localbusiness",
+        name: "Ultimate Graphics",
+        foundingDate: "2014",
+        founder: {
+          "@type": "Person",
+          name: "Syed Matheen",
+        },
+        description:
+          "Signage, LED sign boards, ACP cladding, metal fabrication, 3D channel letters, CNC & laser cutting, vehicle branding, and large-format flex & vinyl printing in Bengaluru.",
+        url: "https://ultimategraphics.netlify.app",
+        image: "https://ultimategraphics.netlify.app/og-image.jpg",
+        telephone: contact?.phone || "+918050096486",
+        email: contact?.email || "ultimategraphics93@gmail.com",
+        priceRange: "₹₹",
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            contact?.address || "Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase",
+          addressLocality: "Bengaluru",
+          addressRegion: "Karnataka",
+          postalCode: "560108",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 12.8667,
+          longitude: 77.5833,
+        },
+        areaServed: [
+          { "@type": "City", name: "Bengaluru" },
+          { "@type": "State", name: "Karnataka" },
+        ],
+        knowsAbout: [
+          "Signage",
+          "LED Sign Boards",
+          "ACP Cladding",
+          "Metal Fabrication",
+          "3D Channel Letters",
+          "CNC Routing",
+          "Laser Cutting",
+          "Vehicle Branding & Wraps",
+          "Flex Printing",
+          "Vinyl Printing",
+          "Outdoor Hoardings & Billboards",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Signage, Printing & Fabrication Services",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: "Signage & LED Displays" },
             },
-          },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Custom Signage Fabrication & ACP Cladding",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: "CNC & Laser-Cut Signage" },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: "Vehicle Branding & Wraps" },
+            },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Flex Printing" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Vinyl Printing" } },
+            {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: "Graphics, Decals & Displays" },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: "Billboard & Outdoor Advertising" },
+            },
+          ],
+        },
+        openingHoursSpecification: [
           {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "CNC & Laser-Cut Signage" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Vehicle Branding & Wraps" },
-          },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Flex Printing" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Vinyl Printing" } },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Graphics, Decals & Displays" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Billboard & Outdoor Advertising" },
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            opens: "09:30",
+            closes: "19:30",
           },
         ],
       },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          opens: "09:30",
-          closes: "19:30",
-        },
-      ],
-    },
-  ],
-};
+    ],
+  };
+}
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
@@ -256,10 +272,6 @@ function RootShell({ children }: { children: ReactNode }) {
             href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           />
         </noscript>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
       </head>
       <body>
         {children}
@@ -288,6 +300,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CmsProvider value={cmsData}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildLocalBusinessSchema(cmsData?.contact)),
+          }}
+        />
         <svg
           width={0}
           height={0}
