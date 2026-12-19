@@ -5,7 +5,7 @@ import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, mode }) => ({
   resolve: {
     tsconfigPaths: true,
     alias: {
@@ -29,7 +29,7 @@ export default defineConfig(({ command }) => ({
     tanstackStart({
       server: { entry: "server" },
     }),
-    ...(command === "build"
+    ...(command === "build" && mode !== "preview"
       ? [
           nitro({
             preset: process.env["VERCEL"] ? "vercel" : "netlify",
