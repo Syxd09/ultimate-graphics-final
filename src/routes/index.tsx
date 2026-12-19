@@ -43,7 +43,7 @@ function HomePage() {
       window.requestAnimationFrame(() => {
         void videoRef.current?.play().catch(() => {});
       });
-    }, 250);
+    }, 1200);
     return () => window.clearTimeout(timer);
   }, []);
 
