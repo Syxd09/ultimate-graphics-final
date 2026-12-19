@@ -56,7 +56,7 @@ function JournalIndexPage() {
             <span className="gradient-text">SIGNAGE &amp; CRAFT.</span>
           </>
         }
-        lead="Practical guides on LED illumination, vehicle branding, CNC routing, and material durability—written from 16 years of building signs in Bengaluru."
+        lead="Practical guides on LED illumination, vehicle branding, CNC routing, and material durability—written from 12 years of building signs in Bengaluru."
       />
 
       <section className="intro-section">

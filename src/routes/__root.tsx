@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Custom signage, LED displays, vehicle branding, flex and vinyl printing, CNC and laser-cut signage in Bengaluru. 16 years of experience.",
+          "Custom signage, LED displays, vehicle branding, flex and vinyl printing, CNC and laser-cut signage in Bengaluru. 12 years of experience.",
       },
       { name: "author", content: "Ultimate Graphics" },
       { name: "theme-color", content: "#000000" },
@@ -151,7 +151,7 @@ const localBusinessSchema = {
       "@type": "LocalBusiness",
       "@id": "https://ultimategraphics.netlify.app/#localbusiness",
       name: "Ultimate Graphics",
-      foundingDate: "2010",
+      foundingDate: "2014",
       founder: {
         "@type": "Person",
         name: "Syed Matheen",

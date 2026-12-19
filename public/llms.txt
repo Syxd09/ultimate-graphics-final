@@ -1,10 +1,10 @@
 # Ultimate Graphics — Signage, Printing, Branding & Fabrication (Bengaluru)
 
-> Ultimate Graphics is an architectural signage, LED display, ACP cladding, metal fabrication, vehicle branding, and large-format printing studio established in 2010 in JP Nagar 9th Phase, Bengaluru, Karnataka, India.
+> Ultimate Graphics is an architectural signage, LED display, ACP cladding, metal fabrication, vehicle branding, and large-format printing studio established in 2014 in JP Nagar 9th Phase, Bengaluru, Karnataka, India.
 
 ## Business Overview
 - **Company:** Ultimate Graphics
-- **Established:** 2010 (16+ years of hands-on fabrication & signage experience)
+- **Established:** 2014 (12+ years of hands-on fabrication & signage experience)
 - **Founder:** Syed Matheen
 - **Location:** Shop No. 1, Avalahalli Anjanapura Post, JP Nagar 9th Phase, Bengaluru, Karnataka 560108, India
 - **Phone / WhatsApp:** +91 80500 96486 (`080500 96486`)
@@ -27,7 +27,7 @@
 
 ## Key Pages
 - [Home](https://ultimategraphics.netlify.app/): Studio overview, selected projects, services, capabilities, and process.
-- [About Us](https://ultimategraphics.netlify.app/about): 16 years of in-house craft in Bengaluru.
+- [About Us](https://ultimategraphics.netlify.app/about): 12 years of in-house craft in Bengaluru.
 - [Selected Work](https://ultimategraphics.netlify.app/work): Portfolio of signage, LED, ACP cladding, and fleet wrap projects.
 - [Capabilities](https://ultimategraphics.netlify.app/capabilities): In-house design, wide-format print, CNC/laser fabrication, and site installation.
 - [Process](https://ultimategraphics.netlify.app/process): Brief, site survey, fabrication, and installation workflow.

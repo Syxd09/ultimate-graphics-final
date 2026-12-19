@@ -393,7 +393,7 @@ export const companyValues = [
   {
     n: "02",
     title: "Craft without guesswork",
-    copy: "Sixteen years on the shop floor means we know how typography scales at 50 feet, how acrylic diffuses light, and how frames stay true on uneven walls.",
+    copy: "Twelve years on the shop floor means we know how typography scales at 50 feet, how acrylic diffuses light, and how frames stay true on uneven walls.",
   },
   {
     n: "03",

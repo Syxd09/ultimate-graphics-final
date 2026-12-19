@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
     buildPageHead({
       title: "Ultimate Graphics Bengaluru | LED Sign Boards, ACP Cladding & Printing",
       description:
-        "Custom LED sign boards, ACP cladding, metal fabrication, 3D channel letters, vehicle branding, flex & vinyl printing in JP Nagar, Bengaluru. 16+ yrs experience. Call 080500 96486.",
+        "Custom LED sign boards, ACP cladding, metal fabrication, 3D channel letters, vehicle branding, flex & vinyl printing in JP Nagar, Bengaluru. 12+ yrs experience. Call 080500 96486.",
       path: "/",
       keywords:
         "signage Bengaluru, LED sign boards Bengaluru, ACP cladding Bengaluru, ACP sign board, metal fabrication signage, 3D channel letters, glow sign board, vehicle branding Bengaluru, flex printing, vinyl printing, frosted glass film, CNC routing, laser cut letters, billboard hoardings JP Nagar",
@@ -156,10 +156,10 @@ function HomePage() {
             <div className="hero-frame-mid">
               <p className="hero-frame-manifesto">
                 {hero.manifestoLead} <strong>{hero.manifestoBold1}</strong>{" "}
-                {hero.manifestoMid === "16 YEARS OF HANDS-ON WORK" &&
+                {hero.manifestoMid === "12 YEARS OF HANDS-ON WORK" &&
                 hero.manifestoBold2 === "BUILT TO STAND OUT DAY AND NIGHT." ? (
                   <>
-                    16 YEARS OF HANDS-ON WORK ACROSS LED BOARDS, ACP CLADDING, RETAIL GRAPHICS &amp;
+                    12 YEARS OF HANDS-ON WORK ACROSS LED BOARDS, ACP CLADDING, RETAIL GRAPHICS &amp;
                     FLEET BRANDING — <strong>BUILT IN-HOUSE TO STAND OUT DAY AND NIGHT.</strong>
                   </>
                 ) : (

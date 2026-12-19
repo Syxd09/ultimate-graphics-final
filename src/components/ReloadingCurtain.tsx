@@ -192,7 +192,7 @@ export function ReloadingCurtain() {
           }}
         />
         <span className="curtain-subtitle">
-          (EST. 2010 — ARCHITECTURAL SIGNAGE &amp; FABRICATION)
+          (EST. 2014 — ARCHITECTURAL SIGNAGE &amp; FABRICATION)
         </span>
       </div>
     </div>

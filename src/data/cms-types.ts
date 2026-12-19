@@ -118,13 +118,13 @@ export interface AdminStoreState {
 export function createDefaultCmsData(): CmsData {
   return {
     hero: {
-      kicker: "(EST. 2010 — PREMIER SIGNAGE & FABRICATION)",
+      kicker: "(EST. 2014 — PREMIER SIGNAGE & FABRICATION)",
       title: "ULTIMATE",
       subtitle: "GRAPHICS",
       manifestoLead: "CUSTOM SIGNAGE, LARGE-FORMAT PRINTING & PRECISION FABRICATION IN",
       manifestoBold1: "BENGALURU.",
       manifestoMid:
-        "16 YEARS OF HANDS-ON WORK ACROSS LED BOARDS, ACP CLADDING, RETAIL GRAPHICS & FLEET BRANDING —",
+        "12 YEARS OF HANDS-ON WORK ACROSS LED BOARDS, ACP CLADDING, RETAIL GRAPHICS & FLEET BRANDING —",
       manifestoBold2: "BUILT IN-HOUSE TO STAND OUT DAY AND NIGHT.",
       founderName: "Syed Matheen",
       founderRole: "Founder · Bengaluru",
@@ -132,7 +132,7 @@ export function createDefaultCmsData(): CmsData {
       locationLeft: "JP NAGAR 9TH PHASE",
       locationRight: "BENGALURU, INDIA",
       badgeTitle: "Ultimate Graphics®",
-      badgeSubtitle: "Est. 2010 · Bengaluru",
+      badgeSubtitle: "Est. 2014 · Bengaluru",
     },
     about: {
       heroTitle: "WE MAKE YOUR BRAND VISIBLE.",
@@ -140,10 +140,10 @@ export function createDefaultCmsData(): CmsData {
         "A sign is more than a name on a wall. It is the first hello, the landmark people remember and the impression your business leaves behind.",
       storyHeading: "Hands-on craft, built to endure.",
       storyLead:
-        "At Ultimate Graphics, we bring 16 years of hands-on experience to signage, printing, branding and fabrication.",
+        "At Ultimate Graphics, we bring 12 years of hands-on experience to signage, printing, branding and fabrication.",
       storyBody:
         "Operating from JP Nagar 9th Phase in Bengaluru, we work directly with business owners, architects, retail teams, and institutions. From the first site measurement to large-format printing, CNC routing, LED wiring, and final installation, we keep every detail under one coordinated roof.",
-      yearsStat: "16",
+      yearsStat: "12",
       servicesStat: "08",
       focusStat: "01",
     },
