@@ -3052,7 +3052,7 @@ body.has-custom-cursor * {
 .hero-frame {
   position: relative;
   width: min(860px, 90vw);
-  padding: 44px 50px 36px;
+  padding: 40px 50px 28px;
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 .hero-frame-blur {
@@ -3212,8 +3212,8 @@ body.has-custom-cursor * {
   position: relative;
   z-index: 2;
   display: block;
-  width: min(500px, 92%);
-  margin: -22px -50px -34px auto;
+  width: min(425px, 78%);
+  margin: -26px -50px -42px auto;
   transform: translateX(15%) rotate(-3deg);
   transform-origin: center center;
   pointer-events: none;
