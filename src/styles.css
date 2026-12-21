@@ -467,8 +467,9 @@ button {
 .intro-grid h2 em,
 .services-head h2 em,
 .process-head h2 em {
+  font-style: normal;
   font-weight: 400;
-  color: #8b8790;
+  color: #6b6770;
 }
 .intro-copy {
   max-width: 480px;

@@ -366,7 +366,7 @@ function HomePage() {
           <h2>
             One partner.
             <br />
-            <em>Many ways to stand out.</em>
+            <span className="gradient-text">Many ways to stand out.</span>
           </h2>
           <div className="section-head-side">
             <p>
