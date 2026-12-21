@@ -505,12 +505,20 @@ button {
   gap: 8px;
 }
 .intro-stats strong {
+  display: inline-flex;
+  align-items: flex-start;
   font: 500 clamp(40px, 5vw, 64px)/1 var(--display);
-  letter-spacing: -0.07em;
+  letter-spacing: -0.05em;
 }
 .intro-stats strong span {
-  font-size: 0.55em;
+  font-size: 0.45em;
+  line-height: 1;
+  font-weight: 600;
+  margin-left: 0.08em;
+  margin-top: 0.14em;
+  letter-spacing: 0;
   background: var(--gradient);
+  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
