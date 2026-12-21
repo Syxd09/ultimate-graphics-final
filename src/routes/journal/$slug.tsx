@@ -5,7 +5,7 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { getJournalPost } from "@/data/journal-data";
 import { getPublicCmsFn } from "@/lib/admin-fns";
 import { useCmsData } from "@/lib/cms-context";
-import { buildPageHead } from "@/lib/seo";
+import { buildPageHead, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ params }) => {
@@ -47,7 +47,7 @@ function JournalArticlePage() {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: "https://ultimategraphics.netlify.app/og-image.jpg",
+    image: DEFAULT_OG_IMAGE,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     author: {
@@ -59,12 +59,12 @@ function JournalArticlePage() {
       name: "Ultimate Graphics",
       logo: {
         "@type": "ImageObject",
-        url: "https://ultimategraphics.netlify.app/favicon.png",
+        url: `${SITE_URL}/favicon.png`,
       },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://ultimategraphics.netlify.app/journal/${post.slug}`,
+      "@id": `${SITE_URL}/journal/${post.slug}`,
     },
   };
 

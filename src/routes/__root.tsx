@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { ReloadingCurtain } from "../components/ReloadingCurtain";
 import { getPublicCmsFn } from "../lib/admin-fns";
 import { CmsProvider } from "../lib/cms-context";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "../lib/seo";
 import { sanitizeHttpUrl } from "../lib/validation";
 import type { CmsData } from "../data/cms-types";
 
@@ -117,9 +118,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Ultimate Graphics" },
-      { property: "og:image", content: "https://ultimategraphics.netlify.app/og-image.jpg" },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://ultimategraphics.netlify.app/og-image.jpg" },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -150,8 +151,8 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://ultimategraphics.netlify.app/#website",
-        url: "https://ultimategraphics.netlify.app",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
         name: "Ultimate Graphics",
         description:
           "Custom signage, LED sign boards, ACP cladding, metal fabrication, vehicle branding, and flex & vinyl printing in Bengaluru.",
@@ -159,7 +160,7 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://ultimategraphics.netlify.app/#localbusiness",
+        "@id": `${SITE_URL}/#localbusiness`,
         name: "Ultimate Graphics",
         foundingDate: "2014",
         founder: {
@@ -168,8 +169,8 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
         },
         description:
           "Signage, LED sign boards, ACP cladding, metal fabrication, 3D channel letters, CNC & laser cutting, vehicle branding, and large-format flex & vinyl printing in Bengaluru.",
-        url: "https://ultimategraphics.netlify.app",
-        image: "https://ultimategraphics.netlify.app/og-image.jpg",
+        url: SITE_URL,
+        image: DEFAULT_OG_IMAGE,
         telephone: contact?.phone || "+918050096486",
         email: contact?.email || "ultimategraphics93@gmail.com",
         priceRange: "₹₹",

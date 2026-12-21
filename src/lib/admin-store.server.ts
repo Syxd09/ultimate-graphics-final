@@ -18,6 +18,9 @@ const LEGACY_BLOB_KEY = "store-v1";
 const CMS_BLOB_KEY = "cms-v1";
 const LEADS_BLOB_KEY = "leads-v1";
 
+const VERCEL_CMS_PATH = "ug-cms/cms-v1.json";
+const VERCEL_LEADS_PATH = "ug-cms/leads-v1.json";
+
 interface CmsDoc {
   cms: CmsData;
   updatedAt: string;
@@ -28,8 +31,45 @@ interface LeadsDoc {
   updatedAt: string;
 }
 
+const globalForStore = globalThis as typeof globalThis & {
+  __ugMemoryCms?: CmsDoc;
+  __ugMemoryLeads?: LeadsDoc;
+  __ugWarnedVercelBlob?: boolean;
+};
+
+function isVercelBlobConfigured(): boolean {
+  return Boolean(process.env["BLOB_READ_WRITE_TOKEN"]?.trim());
+}
+
 function isNetlifyRuntime(): boolean {
   return Boolean(process.env["NETLIFY"] || process.env["NETLIFY_BLOBS_CONTEXT"]);
+}
+
+async function readVercelBlob<T>(pathname: string): Promise<T | null> {
+  try {
+    const { get } = await import("@vercel/blob");
+    const result = await get(pathname, { access: "private", useCache: false });
+    if (!result || result.statusCode !== 200 || !result.stream) return null;
+    const text = await new Response(result.stream).text();
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function writeVercelBlob<T>(pathname: string, value: T): Promise<boolean> {
+  try {
+    const { put } = await import("@vercel/blob");
+    await put(pathname, JSON.stringify(value), {
+      access: "private",
+      allowOverwrite: true,
+      addRandomSuffix: false,
+      contentType: "application/json",
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function readNetlifyBlob<T>(key: string): Promise<T | null> {
@@ -63,10 +103,24 @@ function readLocalJson<T>(path: string): T | null {
   }
 }
 
-function writeLocalJson<T>(path: string, value: T): void {
-  const dir = dirname(path);
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  writeFileSync(path, JSON.stringify(value, null, 2), "utf8");
+function writeLocalJson<T>(path: string, value: T): boolean {
+  try {
+    const dir = dirname(path);
+    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+    writeFileSync(path, JSON.stringify(value, null, 2), "utf8");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function warnMissingVercelBlobOnce(): void {
+  if (process.env["VERCEL"] && !isVercelBlobConfigured() && !globalForStore.__ugWarnedVercelBlob) {
+    globalForStore.__ugWarnedVercelBlob = true;
+    console.warn(
+      "[storage] BLOB_READ_WRITE_TOKEN is not set on Vercel. Connect a Vercel Blob store in Storage so CMS edits and leads persist across deployments.",
+    );
+  }
 }
 
 function normalizeCms(rawCms?: Partial<CmsData> | null): CmsData {
@@ -109,6 +163,16 @@ function normalizeCms(rawCms?: Partial<CmsData> | null): CmsData {
 }
 
 async function loadCmsDoc(): Promise<CmsDoc> {
+  if (isVercelBlobConfigured()) {
+    const vercelCms = await readVercelBlob<CmsDoc>(VERCEL_CMS_PATH);
+    if (vercelCms?.cms) {
+      return {
+        cms: normalizeCms(vercelCms.cms),
+        updatedAt: vercelCms.updatedAt || new Date().toISOString(),
+      };
+    }
+  }
+
   if (isNetlifyRuntime()) {
     const cmsBlob = await readNetlifyBlob<CmsDoc>(CMS_BLOB_KEY);
     if (cmsBlob?.cms) {
@@ -124,6 +188,10 @@ async function loadCmsDoc(): Promise<CmsDoc> {
         updatedAt: legacyBlob.updatedAt || new Date().toISOString(),
       };
     }
+  }
+
+  if (globalForStore.__ugMemoryCms) {
+    return globalForStore.__ugMemoryCms;
   }
 
   const localCms = readLocalJson<CmsDoc>(LOCAL_CMS_PATH);
@@ -151,15 +219,34 @@ async function saveCmsDoc(cms: CmsData): Promise<CmsDoc> {
     cms: normalizeCms(cms),
     updatedAt: new Date().toISOString(),
   };
+
+  if (isVercelBlobConfigured()) {
+    const ok = await writeVercelBlob(VERCEL_CMS_PATH, next);
+    if (ok) return next;
+  }
+
   if (isNetlifyRuntime()) {
     const ok = await writeNetlifyBlob(CMS_BLOB_KEY, next);
     if (ok) return next;
   }
+
+  warnMissingVercelBlobOnce();
+  globalForStore.__ugMemoryCms = next;
   writeLocalJson(LOCAL_CMS_PATH, next);
   return next;
 }
 
 async function loadLeadsDoc(): Promise<LeadsDoc> {
+  if (isVercelBlobConfigured()) {
+    const vercelLeads = await readVercelBlob<LeadsDoc>(VERCEL_LEADS_PATH);
+    if (vercelLeads && Array.isArray(vercelLeads.leads)) {
+      return {
+        leads: vercelLeads.leads,
+        updatedAt: vercelLeads.updatedAt || new Date().toISOString(),
+      };
+    }
+  }
+
   if (isNetlifyRuntime()) {
     const leadsBlob = await readNetlifyBlob<LeadsDoc>(LEADS_BLOB_KEY);
     if (leadsBlob && Array.isArray(leadsBlob.leads)) {
@@ -175,6 +262,10 @@ async function loadLeadsDoc(): Promise<LeadsDoc> {
         updatedAt: legacyBlob.updatedAt || new Date().toISOString(),
       };
     }
+  }
+
+  if (globalForStore.__ugMemoryLeads) {
+    return globalForStore.__ugMemoryLeads;
   }
 
   const localLeads = readLocalJson<LeadsDoc>(LOCAL_LEADS_PATH);
@@ -201,10 +292,19 @@ async function saveLeadsDoc(leads: LeadRecord[]): Promise<LeadsDoc> {
     leads,
     updatedAt: new Date().toISOString(),
   };
+
+  if (isVercelBlobConfigured()) {
+    const ok = await writeVercelBlob(VERCEL_LEADS_PATH, next);
+    if (ok) return next;
+  }
+
   if (isNetlifyRuntime()) {
     const ok = await writeNetlifyBlob(LEADS_BLOB_KEY, next);
     if (ok) return next;
   }
+
+  warnMissingVercelBlobOnce();
+  globalForStore.__ugMemoryLeads = next;
   writeLocalJson(LOCAL_LEADS_PATH, next);
   return next;
 }

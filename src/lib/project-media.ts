@@ -1,4 +1,5 @@
 import type { CmsProjectItem } from "@/data/cms-types";
+import { SITE_URL } from "@/lib/seo";
 
 export interface ProjectMediaItem {
   type: "image" | "video";
@@ -28,7 +29,7 @@ export function getProjectMedia(project: CmsProjectItem): ProjectMediaItem[] {
 }
 
 export function getProjectShareUrl(project: CmsProjectItem): string {
-  return `https://ultimategraphics.netlify.app/work/${encodeURIComponent(project.id)}`;
+  return `${SITE_URL}/work/${encodeURIComponent(project.id)}`;
 }
 
 export function buildProjectShareMessage(project: CmsProjectItem, shareUrl: string): string {

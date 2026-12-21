@@ -2,8 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { WorkShowcase } from "@/components/WorkShowcase";
 import { projects as defaultProjects } from "@/data/site-data";
 import { getPublicCmsFn } from "@/lib/admin-fns";
-
-const SITE_URL = "https://ultimategraphics.netlify.app";
+import { SITE_URL } from "@/lib/seo";
 
 function resolveOgImage(imagePath: string): string {
   if (!imagePath || imagePath.startsWith("data:")) {

@@ -27,7 +27,6 @@ function getAdminCredentials() {
 
   if (
     process.env["NODE_ENV"] === "production" &&
-    !process.env["VITEST"] &&
     (!envPass || !envSecret) &&
     !globalForAuth.__ugWarnedMissingEnv
   ) {

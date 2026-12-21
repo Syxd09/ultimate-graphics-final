@@ -6,7 +6,7 @@ import { getServiceSeoDetails } from "@/data/service-seo-data";
 import { services as defaultServices } from "@/data/site-data";
 import { getPublicCmsFn } from "@/lib/admin-fns";
 import { useCmsData } from "@/lib/cms-context";
-import { buildPageHead } from "@/lib/seo";
+import { buildPageHead, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: async ({ params }) => {
@@ -51,7 +51,7 @@ function ServiceDetailPage() {
   const seo = getServiceSeoDetails(service);
   const Icon = defaultServices.find((s) => s.n === service.n)?.icon ?? ArrowUpRight;
   const relatedServices = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const pageUrl = `https://ultimategraphics.netlify.app/services/${service.slug}`;
+  const pageUrl = `${SITE_URL}/services/${service.slug}`;
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -100,13 +100,13 @@ function ServiceDetailPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://ultimategraphics.netlify.app/",
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "What We Do",
-        item: "https://ultimategraphics.netlify.app/services",
+        item: `${SITE_URL}/services`,
       },
       {
         "@type": "ListItem",

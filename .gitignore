@@ -32,4 +32,8 @@ dist-ssr
 *.sw?
 
 .netlify
+.vercel
 .data
+.env
+.env.*
+!.env.example

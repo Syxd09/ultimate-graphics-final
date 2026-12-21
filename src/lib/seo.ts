@@ -1,4 +1,11 @@
-export const SITE_URL = "https://ultimategraphics.netlify.app";
+const envSiteUrl =
+  (typeof process !== "undefined" ? process.env["VITE_SITE_URL"] : undefined) ||
+  (import.meta as { env?: Record<string, string | undefined> }).env?.["VITE_SITE_URL"];
+
+export const SITE_URL = (envSiteUrl?.trim() || "https://ultimategraphics.netlify.app").replace(
+  /\/+$/,
+  "",
+);
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 interface PageHeadOptions {

@@ -9,9 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite build --mode preview && vite preview --port 4173",
     "lint": "eslint .",
-    "format": "prettier --write .",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "format": "prettier --write ."
   },
   "overrides": {
     "rolldown": "1.2.1"
@@ -23,6 +21,7 @@
     "@tanstack/react-router": "1.170.41",
     "@tanstack/react-start": "1.168.60",
     "@tanstack/router-plugin": "1.168.42",
+    "@vercel/blob": "^3.0.0",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
