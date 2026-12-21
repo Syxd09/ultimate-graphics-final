@@ -3213,8 +3213,8 @@ body.has-custom-cursor * {
   z-index: 2;
   display: block;
   width: min(500px, 92%);
-  margin: -18px -50px -14px auto;
-  transform: translateX(12%) rotate(-3deg);
+  margin: -22px -50px -34px auto;
+  transform: translateX(15%) rotate(-3deg);
   transform-origin: center center;
   pointer-events: none;
   overflow: visible;
