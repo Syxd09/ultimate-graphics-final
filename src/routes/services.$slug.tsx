@@ -262,7 +262,7 @@ function ServiceDetailPage() {
           <h2>
             Pair with other
             <br />
-            <em>in-house services.</em>
+            <span className="gradient-text">in-house services.</span>
           </h2>
           <p>
             Combine {service.title.toLowerCase()} with our other print, fabrication, and

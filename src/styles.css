@@ -466,10 +466,10 @@ button {
 }
 .intro-grid h2 em,
 .services-head h2 em,
-.process-head h2 em {
+.process-head h2 em,
+.capabilities-copy h2 em {
   font-style: normal;
-  font-weight: 400;
-  color: #6b6770;
+  font-weight: 500;
 }
 .intro-copy {
   max-width: 480px;
@@ -1048,30 +1048,31 @@ button {
   background: linear-gradient(
     90deg,
     #31d6e8 0%,
-    #3977ff 22%,
-    #8d4dff 43%,
-    #ec3e9c 64%,
-    #ff4f4f 82%,
-    #ff9b36 100%
+    #3977ff 18%,
+    #8d4dff 36%,
+    #ec3e9c 54%,
+    #ff4f4f 72%,
+    #ff9b36 86%,
+    #31d6e8 100%
   );
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 8px rgba(236, 62, 156, 0.45));
-  animation: footerNeonGlow 3.2s ease-in-out infinite;
+  animation: footerIlluminateFlow 4.5s linear infinite;
   transition: filter 0.3s ease;
 }
 .footer-tagline:hover .footer-illuminate {
   filter: drop-shadow(0 0 12px rgba(236, 62, 156, 0.7))
     drop-shadow(0 0 22px rgba(49, 214, 232, 0.45));
 }
-@keyframes footerNeonGlow {
-  0%,
-  100% {
-    opacity: 0.86;
+@keyframes footerIlluminateFlow {
+  0% {
+    background-position: 0% 50%;
   }
-  50% {
-    opacity: 1;
+  100% {
+    background-position: 220% 50%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -163,7 +163,7 @@ export function WorkShowcase({ initialProjectId }: WorkShowcaseProps) {
           <h2>
             Ready to build
             <br />
-            <em>your next sign?</em>
+            <span className="gradient-text">your next sign?</span>
           </h2>
           <p>
             Share your dimensions, site photo, or reference direction and we will recommend the

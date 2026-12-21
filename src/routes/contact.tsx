@@ -268,7 +268,7 @@ function ContactPage() {
           <h2>
             Three details.
             <br />
-            <em>Accurate quote.</em>
+            <span className="gradient-text">Accurate quote.</span>
           </h2>
           <p>
             You don&apos;t need finished artwork to start the conversation—just share these basics

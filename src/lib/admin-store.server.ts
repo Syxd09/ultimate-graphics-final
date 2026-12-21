@@ -123,6 +123,16 @@ function warnMissingVercelBlobOnce(): void {
   }
 }
 
+function isLegacyAssetPath(url: string | undefined): boolean {
+  if (!url) return false;
+  return (
+    url.startsWith("/src/assets/") ||
+    /^\/assets\/(dimensional-sign-project|neon-sign-project|vehicle-branding-project|service-.*)\.jpg$/i.test(
+      url,
+    )
+  );
+}
+
 function normalizeCms(rawCms?: Partial<CmsData> | null): CmsData {
   const defaults = createDefaultCmsData();
   if (!rawCms) return defaults;
@@ -130,10 +140,13 @@ function normalizeCms(rawCms?: Partial<CmsData> | null): CmsData {
   const mergedCapabilities = Array.isArray(rawCms.capabilities)
     ? rawCms.capabilities.map((cap, idx) => {
         const def = defaults.capabilities.find((d) => d.n === cap.n) ?? defaults.capabilities[idx];
+        const image = isLegacyAssetPath(cap.image)
+          ? def?.image || ""
+          : cap.image || def?.image || "";
         return {
           ...def,
           ...cap,
-          image: cap.image || def?.image || "",
+          image,
           imageAlt: cap.imageAlt || def?.imageAlt || "",
         };
       })
@@ -142,14 +155,52 @@ function normalizeCms(rawCms?: Partial<CmsData> | null): CmsData {
   const mergedServices = Array.isArray(rawCms.services)
     ? rawCms.services.map((srv, idx) => {
         const def = defaults.services.find((d) => d.n === srv.n) ?? defaults.services[idx];
+        const image = isLegacyAssetPath(srv.image)
+          ? def?.image || ""
+          : srv.image || def?.image || "";
         return {
           ...def,
           ...srv,
-          image: srv.image || def?.image || "",
+          image,
           imageAlt: srv.imageAlt || def?.imageAlt || "",
         };
       })
     : defaults.services;
+
+  const mergedProjects = Array.isArray(rawCms.projects)
+    ? rawCms.projects.map((proj, idx) => {
+        const def = defaults.projects.find((d) => d.id === proj.id) ?? defaults.projects[idx];
+        const image = isLegacyAssetPath(proj.image)
+          ? def?.image || ""
+          : proj.image || def?.image || "";
+        const gallery = Array.isArray(proj.gallery)
+          ? proj.gallery.map((g, gIdx) =>
+              isLegacyAssetPath(g) ? def?.gallery?.[gIdx] || def?.image || "" : g,
+            )
+          : (def?.gallery ?? []);
+        return {
+          ...def,
+          ...proj,
+          image,
+          gallery: gallery.filter(Boolean),
+        };
+      })
+    : defaults.projects;
+
+  const mergedJournal = Array.isArray(rawCms.journalPosts)
+    ? rawCms.journalPosts.map((post, idx) => {
+        const def =
+          defaults.journalPosts.find((d) => d.slug === post.slug) ?? defaults.journalPosts[idx];
+        const image = isLegacyAssetPath(post.image)
+          ? def?.image || ""
+          : post.image || def?.image || "";
+        return {
+          ...def,
+          ...post,
+          image,
+        };
+      })
+    : defaults.journalPosts;
 
   return {
     ...defaults,
@@ -159,6 +210,8 @@ function normalizeCms(rawCms?: Partial<CmsData> | null): CmsData {
     contact: { ...defaults.contact, ...(rawCms.contact ?? {}) },
     capabilities: mergedCapabilities,
     services: mergedServices,
+    projects: mergedProjects,
+    journalPosts: mergedJournal,
   };
 }
 

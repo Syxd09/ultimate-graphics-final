@@ -111,7 +111,7 @@ function CapabilitiesPage() {
             <h2>
               Engineered for
               <br />
-              <em>longevity.</em>
+              <span className="gradient-text">longevity.</span>
             </h2>
           </div>
           <p>

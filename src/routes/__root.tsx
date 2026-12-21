@@ -314,7 +314,14 @@ function RootComponent() {
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="ug-arrow-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient
+              id="ug-arrow-gradient"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              y1="0"
+              x2="24"
+              y2="24"
+            >
               <stop offset="0%" stopColor="#31d6e8" />
               <stop offset="22%" stopColor="#3977ff" />
               <stop offset="43%" stopColor="#8d4dff" />

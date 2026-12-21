@@ -101,7 +101,7 @@ function AboutPage() {
           <h2>
             Practical thinking.
             <br />
-            <em>Sharp execution.</em>
+            <span className="gradient-text">Sharp execution.</span>
           </h2>
           <p>
             Good signage balances design clarity with structural durability. Every project is
@@ -135,7 +135,7 @@ function AboutPage() {
           <h2>
             Rooted in
             <br />
-            <em>JP Nagar 9th Phase.</em>
+            <span className="gradient-text">JP Nagar 9th Phase.</span>
           </h2>
           <p>
             Visit our Bengaluru studio to inspect material samples, acrylic finishes, LED brightness

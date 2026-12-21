@@ -144,7 +144,7 @@ function ServicesPage() {
           <h2>
             From facade
             <br />
-            to <em>interior finish.</em>
+            to <span className="gradient-text">interior finish.</span>
           </h2>
           <p>
             Most businesses combine multiple services—an illuminated main board, frosted glass

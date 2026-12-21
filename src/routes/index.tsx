@@ -253,7 +253,7 @@ function HomePage() {
           <h2>
             We make your
             <br />
-            brand <em>visible.</em>
+            brand <span className="gradient-text">visible.</span>
           </h2>
           <div className="intro-copy">
             <p className="intro-lead">{about.storyLead}</p>
@@ -297,7 +297,7 @@ function HomePage() {
             <h2>
               Made to be
               <br />
-              <em>noticed.</em>
+              <span className="gradient-text">noticed.</span>
             </h2>
           </div>
           <div className="section-head-side">
@@ -419,7 +419,7 @@ function HomePage() {
           <h2>
             From raw material
             <br />
-            to <em>real-world impact.</em>
+            to <span className="gradient-text">real-world impact.</span>
           </h2>
           <p>
             Good signage depends on more than a good idea. It takes the right process, careful
@@ -455,7 +455,7 @@ function HomePage() {
           <h2>
             A clear process.
             <br />
-            <em>A better result.</em>
+            <span className="gradient-text">A better result.</span>
           </h2>
           <div className="section-head-side">
             <p>
