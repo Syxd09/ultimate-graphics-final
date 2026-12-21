@@ -126,7 +126,7 @@ export function createDefaultCmsData(): CmsData {
       manifestoMid:
         "12 YEARS OF HANDS-ON WORK ACROSS LED BOARDS, ACP CLADDING, RETAIL GRAPHICS & FLEET BRANDING —",
       manifestoBold2: "BUILT IN-HOUSE TO STAND OUT DAY AND NIGHT.",
-      founderName: "Syed Matheen",
+      founderName: "Syed Shazeem",
       founderRole: "Founder · Bengaluru",
       disciplines: ["SIGNAGE", "PRINTING", "BRANDING", "FABRICATION"],
       locationLeft: "JP NAGAR 9TH PHASE",

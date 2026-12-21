@@ -202,10 +202,19 @@ function normalizeCms(rawCms?: Partial<CmsData> | null): CmsData {
       })
     : defaults.journalPosts;
 
+  const mergedHero = {
+    ...defaults.hero,
+    ...(rawCms.hero ?? {}),
+    founderName:
+      !rawCms.hero?.founderName || rawCms.hero.founderName === "Syed Matheen"
+        ? defaults.hero.founderName
+        : rawCms.hero.founderName,
+  };
+
   return {
     ...defaults,
     ...rawCms,
-    hero: { ...defaults.hero, ...(rawCms.hero ?? {}) },
+    hero: mergedHero,
     about: { ...defaults.about, ...(rawCms.about ?? {}) },
     contact: { ...defaults.contact, ...(rawCms.contact ?? {}) },
     capabilities: mergedCapabilities,

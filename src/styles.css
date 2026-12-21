@@ -3212,8 +3212,10 @@ body.has-custom-cursor * {
   position: relative;
   z-index: 2;
   display: block;
-  width: min(430px, 84%);
-  margin: -24px -52px -18px auto;
+  width: min(500px, 92%);
+  margin: -18px -56px -14px auto;
+  transform: rotate(-3deg);
+  transform-origin: center center;
   pointer-events: none;
   overflow: visible;
 }

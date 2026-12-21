@@ -165,7 +165,7 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
         foundingDate: "2014",
         founder: {
           "@type": "Person",
-          name: "Syed Matheen",
+          name: "Syed Shazeem",
         },
         description:
           "Signage, LED sign boards, ACP cladding, metal fabrication, 3D channel letters, CNC & laser cutting, vehicle branding, and large-format flex & vinyl printing in Bengaluru.",

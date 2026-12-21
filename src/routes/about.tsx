@@ -9,10 +9,10 @@ export const Route = createFileRoute("/about")({
     buildPageHead({
       title: "Who We Are | Ultimate Graphics — Bengaluru",
       description:
-        "12+ years of hands-on signage, printing, branding and metal fabrication expertise in JP Nagar 9th Phase, Bengaluru. Established 2014 by Syed Matheen.",
+        "12+ years of hands-on signage, printing, branding and metal fabrication expertise in JP Nagar 9th Phase, Bengaluru. Established 2014 by Syed Shazeem.",
       path: "/about",
       keywords:
-        "Ultimate Graphics Bengaluru, signage company JP Nagar, Syed Matheen Ultimate Graphics, architectural signage studio Bengaluru, printing and fabrication since 2014",
+        "Ultimate Graphics Bengaluru, signage company JP Nagar, Syed Shazeem Ultimate Graphics, architectural signage studio Bengaluru, printing and fabrication since 2014",
     }),
   component: AboutPage,
 });
