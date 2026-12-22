@@ -24,7 +24,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const pageRef = useRef<HTMLDivElement>(null);
-  const closeMenu = () => setMenuOpen(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const closeMenu = () => {
+    if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement &&
+      drawerRef.current?.contains(document.activeElement)
+    ) {
+      document.activeElement.blur();
+    }
+    setMenuOpen(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -174,9 +184,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </header>
 
       <nav
+        ref={drawerRef}
         className={menuOpen ? "mobile-drawer is-open" : "mobile-drawer"}
         aria-label="Mobile navigation"
-        aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         {navItems.map((item, index) => (
           <Link
