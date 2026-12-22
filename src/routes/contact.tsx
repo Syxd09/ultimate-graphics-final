@@ -248,7 +248,7 @@ function ContactPage() {
             <div className="contact-map-frame">
               <iframe
                 title="Ultimate Graphics Bengaluru Location"
-                src="https://www.google.com/maps?q=JP%20Nagar%209th%20Phase%2C%20Bengaluru%2C%20Karnataka%20560108&output=embed"
+                src="https://maps.google.com/maps?q=12.8705827,77.5660544&z=16&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

@@ -104,8 +104,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#000000" },
       { name: "geo.region", content: "IN-KA" },
       { name: "geo.placename", content: "Bengaluru" },
-      { name: "geo.position", content: "12.8667;77.5833" },
-      { name: "ICBM", content: "12.8667, 77.5833" },
+      { name: "geo.position", content: "12.8705827;77.5660544" },
+      { name: "ICBM", content: "12.8705827, 77.5660544" },
       { property: "og:locale", content: "en_IN" },
       {
         property: "og:title",
@@ -186,8 +186,8 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 12.8667,
-          longitude: 77.5833,
+          latitude: 12.8705827,
+          longitude: 77.5660544,
         },
         areaServed: [
           { "@type": "City", name: "Bengaluru" },
