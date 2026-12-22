@@ -2719,15 +2719,15 @@ body.has-custom-cursor * {
 .contact-map-frame {
   margin-top: 24px;
   border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
   background: #101013;
   overflow: hidden;
-  height: 260px;
+  height: 280px;
 }
 .contact-map-frame iframe {
   width: 100%;
   height: 100%;
   border: 0;
-  filter: grayscale(1) invert(0.92) contrast(0.9);
 }
 
 .contact-checklist-grid {
