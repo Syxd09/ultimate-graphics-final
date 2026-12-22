@@ -3425,7 +3425,7 @@ body[data-curtain-state="ready"] .hero-signature path {
   }
   .hero-signature {
     width: 230px;
-    margin: 4px -8px -4px auto;
+    margin: -18px -8px 8px auto;
   }
   .hero-frame-disciplines {
     gap: 10px;
