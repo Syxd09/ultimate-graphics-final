@@ -97,6 +97,8 @@ svg.lucide-arrow-left:hover {
 }
 html {
   scroll-padding-top: 86px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 body {
   margin: 0;
@@ -104,6 +106,8 @@ body {
   color: var(--white);
   font-family: "DM Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
 }
 a {
   color: inherit;
@@ -3428,7 +3432,8 @@ body[data-curtain-state="ready"] .hero-signature path {
     margin: -18px -8px 8px auto;
   }
   .hero-frame-disciplines {
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
     font-size: 10px;
   }
   .hero-hud {
