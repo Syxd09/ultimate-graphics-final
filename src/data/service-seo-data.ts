@@ -134,12 +134,12 @@ export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
     ],
   },
   "flex-printing": {
-    seoTitle: "Large-Format Flex Printing & Banners in Bengaluru | Ultimate Graphics",
+    seoTitle: "Large-Format Flex, Solvent & Eco-Solvent Printing in Bengaluru | Ultimate Graphics",
     seoDescription:
-      "High-DPI star flex, backlit flex, blackout banners, MS-framed shop boards, and event backdrops in Bengaluru with fast turnaround.",
+      "High-DPI solvent printing, eco-solvent printing, star flex, backlit flex, blackout banners, MS-framed shop boards, and event backdrops in Bengaluru.",
     keywords:
-      "flex printing Bengaluru, star flex banner JP Nagar, backlit flex board, shop flex board printing, event backdrop printing Bengaluru",
-    heroTag: "STAR FLEX · BACKLIT · HOARDINGS · STANDEES",
+      "flex printing Bengaluru, solvent printing Bengaluru, eco-solvent printing Bengaluru, solvent print, eco solvent print, star flex banner JP Nagar, backlit flex board, shop flex board printing, event backdrop printing Bengaluru",
+    heroTag: "SOLVENT & ECO-SOLVENT · STAR FLEX · BACKLIT",
     turnaround: "Same day – 48 hours",
     durability: "High-GSM tear-resistant PVC flex with UV-stable ink",
     idealFor: "Storefront promotions, real estate sites, events, expos & retail launches",
@@ -187,12 +187,13 @@ export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
     ],
   },
   "vinyl-printing": {
-    seoTitle: "Vinyl Printing & Frosted Glass Graphics in Bengaluru | Ultimate Graphics",
+    seoTitle:
+      "Vinyl Printing, Eco-Solvent & Solvent Print & Frosted Glass in Bengaluru | Ultimate Graphics",
     seoDescription:
-      "Custom vinyl wall graphics, frosted etched glass films, one-way vision window prints, and die-cut stickers in Bengaluru.",
+      "Custom vinyl printing, eco-solvent vinyl print, solvent print, frosted etched glass films, wall graphics, and one-way vision window prints in Bengaluru.",
     keywords:
-      "vinyl printing Bengaluru, frosted glass film office Bengaluru, wall graphics printing, one way vision vinyl, custom vinyl stickers",
-    heroTag: "WALL WRAPS · GLASS FROSTING · WINDOW VINYL",
+      "vinyl printing Bengaluru, eco-solvent vinyl printing, solvent vinyl print, eco solvent print Bengaluru, solvent print Bengaluru, frosted glass film office Bengaluru, wall graphics printing, one way vision vinyl, custom vinyl stickers",
+    heroTag: "ECO-SOLVENT VINYL · WALL WRAPS · GLASS FROSTING",
     turnaround: "2 – 4 working days",
     durability: "Matte/gloss laminated · Clean bubble-free application",
     idealFor: "Office glass partitions, retail shopfronts, clinic walls & showroom interiors",
@@ -243,12 +244,13 @@ export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
     ],
   },
   "custom-signage-fabrication": {
-    seoTitle: "ACP Cladding, Metal Fabrication & Custom Signage in Bengaluru | Ultimate Graphics",
+    seoTitle:
+      "ACP Cladding, Steel Letter Creation & Metal Signage Fabrication in Bengaluru | Ultimate Graphics",
     seoDescription:
-      "Bespoke ACP cladding, ACP storefront elevation, brushed stainless steel & brass 3D letters, MS frames, pylon totems, and metal signage fabricated in Bengaluru.",
+      "Bespoke ACP cladding, ACP facade elevation, 3D stainless steel letter creation, SS & brass channel letters, MS frames, and pylon totems fabricated in Bengaluru.",
     keywords:
-      "ACP cladding Bengaluru, ACP sign board Bengaluru, metal fabrication signage, brushed steel letters, brass nameplates Bengaluru, MS frame signage, pylon totem signage",
-    heroTag: "METAL LETTERS · ACP CLADDING · PYLONS",
+      "ACP cladding Bengaluru, ACP elevation cladding, ACP sign board Bengaluru, steel letter creation, stainless steel letters Bengaluru, 3D SS channel letters, metal fabrication signage, brushed steel letters, brass nameplates Bengaluru, MS frame signage, pylon totem signage",
+    heroTag: "ACP CLADDING · STEEL LETTER CREATION · PYLONS",
     turnaround: "6 – 10 working days",
     durability: "Architectural 304 SS, aluminum, brass & exterior ACP",
     idealFor: "Commercial buildings, apartment entrances, villas, campuses & industrial units",
@@ -299,11 +301,12 @@ export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
     ],
   },
   "cnc-laser-cut-signage": {
-    seoTitle: "CNC Routing & Laser-Cut Signage in Bengaluru | Ultimate Graphics",
+    seoTitle:
+      "CNC Routing, Steel Letter Cutting & Laser-Cut Signage in Bengaluru | Ultimate Graphics",
     seoDescription:
-      "Precision CNC routing and laser cutting in acrylic, MDF, WPC, ACP, and sheet metal for 3D logos, reception signs, and jali panels in Bengaluru.",
+      "Precision CNC routing, fiber laser steel letter creation, and laser cutting in stainless steel, brass, acrylic, MDF, and ACP for 3D logos in Bengaluru.",
     keywords:
-      "CNC cutting Bengaluru, laser cut acrylic letters, CNC routing signage JP Nagar, 3D reception logo wall, laser cut metal signage",
+      "CNC cutting Bengaluru, steel letter creation Bengaluru, laser cut stainless steel letters, SS letter fabrication, laser cut acrylic letters, CNC routing signage JP Nagar, 3D reception logo wall, laser cut metal signage",
     heroTag: "CNC ROUTING · LASER CUTTING · 3D EMBLEMS",
     turnaround: "3 – 5 working days",
     durability: "Flame-polished & burr-free precision cut edges",

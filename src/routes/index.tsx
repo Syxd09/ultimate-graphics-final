@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
         "Custom LED signage, neon LED signs, RGB & backlit LED boards, 3D channel letters, ACP cladding, metal fabrication & vehicle branding in JP Nagar, Bengaluru. Call 080500 96486.",
       path: "/",
       keywords:
-        "LED signage Bengaluru, LED sign boards Bengaluru, neon LED signs Bengaluru, RGB LED boards, backlit LED sign board, halo lit LED letters, front lit LED signage, glow sign board, 3D channel letters, ACP cladding Bengaluru, ACP LED sign board, metal fabrication signage, vehicle branding Bengaluru, flex printing, vinyl printing, CNC routing, laser cut letters, JP Nagar",
+        "LED signage Bengaluru, LED sign boards Bengaluru, neon LED signs Bengaluru, RGB LED boards, backlit LED sign board, halo lit LED letters, front lit LED signage, glow sign board, 3D channel letters, ACP cladding Bengaluru, ACP sign board, steel letter creation, stainless steel 3D letters, metal fabrication signage, vehicle branding Bengaluru, flex printing, vinyl printing, eco-solvent printing, solvent printing, frosted glass film, CNC routing, laser cut letters, JP Nagar",
     }),
   component: HomePage,
 });

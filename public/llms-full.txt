@@ -23,8 +23,9 @@ Ultimate Graphics is a full-service signage, printing, branding, and metal fabri
 - IP67 waterproof Samsung/Osram-grade SMD LED modules and MeanWell/waterproof SMPS drivers
 - Ideal for retail storefronts, tech parks, restaurants, clinics, hospitals, showrooms, and corporate offices in Bengaluru
 
-### 2. Custom Signage Fabrication & ACP Cladding (/services/custom-signage-fabrication)
+### 2. Custom Signage Fabrication, ACP Cladding & Steel Letter Creation (/services/custom-signage-fabrication)
 - Exterior ACP (Aluminium Composite Panel) facade cladding with MS/GI box-pipe substructure
+- Steel letter creation: 3D brushed, mirror, matte black, and titanium gold 304 stainless steel & brass letters
 - Weather-sealed silicon grooving, architectural louvers, and fascia boards
 - Free-standing pylon signs, monolith totems, and directional wayfinding systems
 - Heavy-duty metal fabrication, TIG/MIG welding, and powder-coated/PU-painted frames
@@ -39,12 +40,13 @@ Ultimate Graphics is a full-service signage, printing, branding, and metal fabri
 - Air-release cast and polymeric vinyl with UV gloss or matte overlaminate
 - Cut-vinyl fleet numbering, reflective safety striping, and regulatory graphics
 
-### 5. Flex Printing (/services/flex-printing)
+### 5. Flex, Solvent & Eco-Solvent Printing (/services/flex-printing)
 - High-DPI solvent and eco-solvent wide-format printing
 - Star flex, backlit flex, blackout flex, and frontlit banners
 - Eyeletting, reinforced hems, and MS frame mounting for hoardings and events
 
-### 6. Vinyl Printing (/services/vinyl-printing)
+### 6. Vinyl, Eco-Solvent & Solvent Printing (/services/vinyl-printing)
+- Eco-solvent and solvent self-adhesive vinyl printing with UV lamination
 - Gloss, matte, clear, frosted/etched glass, and perforated one-way vision window films
 - Wall murals, showroom glass branding, lift lobby graphics, and floor decals
 

@@ -208,6 +208,8 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
           "RGB LED Boards",
           "Backlit & Halo-Lit LED Boards",
           "ACP Cladding",
+          "Steel Letter Creation",
+          "Stainless Steel 3D Letters",
           "Metal Fabrication",
           "3D Channel Letters",
           "CNC Routing",
@@ -215,6 +217,8 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
           "Vehicle Branding & Wraps",
           "Flex Printing",
           "Vinyl Printing",
+          "Eco-Solvent Printing",
+          "Solvent Printing",
           "Outdoor Hoardings & Billboards",
         ],
         hasOfferCatalog: {
