@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { loadPublicCmsData } from "@/lib/admin-store.server";
 import { SITE_URL } from "@/lib/seo";
 
+const CONTENT_LASTMOD = "2026-12-25";
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -11,63 +13,67 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+function resolveCanonicalOrigin(requestUrl: string): string {
+  try {
+    const reqOrigin = new URL(requestUrl).origin;
+    const configured = new URL(SITE_URL);
+    // If the live request is on www.ultimategraphics.in while env is non-www (or vice versa),
+    // align sitemap <loc> with the served canonical host to avoid redirect-hop mismatches.
+    if (
+      reqOrigin !== configured.origin &&
+      reqOrigin.replace("://www.", "://") === configured.origin.replace("://www.", "://")
+    ) {
+      return reqOrigin;
+    }
+  } catch {
+    // fallback to SITE_URL
+  }
+  return SITE_URL;
+}
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
         const cms = await loadPublicCmsData();
-        const today = new Date().toISOString().slice(0, 10);
+        const origin = resolveCanonicalOrigin(request.url);
 
         const staticUrls = [
-          { path: "/", changefreq: "weekly", priority: "1.0", withImage: true },
-          { path: "/services", changefreq: "weekly", priority: "0.95", withImage: true },
-          { path: "/work", changefreq: "weekly", priority: "0.85", withImage: true },
-          { path: "/capabilities", changefreq: "monthly", priority: "0.85", withImage: false },
-          { path: "/about", changefreq: "monthly", priority: "0.8", withImage: false },
-          { path: "/process", changefreq: "monthly", priority: "0.75", withImage: false },
-          { path: "/contact", changefreq: "monthly", priority: "0.9", withImage: false },
-          { path: "/journal", changefreq: "weekly", priority: "0.9", withImage: false },
+          { path: "/", lastmod: CONTENT_LASTMOD },
+          { path: "/services", lastmod: CONTENT_LASTMOD },
+          { path: "/work", lastmod: CONTENT_LASTMOD },
+          { path: "/capabilities", lastmod: CONTENT_LASTMOD },
+          { path: "/about", lastmod: "2026-12-21" },
+          { path: "/process", lastmod: "2026-12-19" },
+          { path: "/contact", lastmod: "2026-12-22" },
+          { path: "/journal", lastmod: CONTENT_LASTMOD },
         ];
 
         const serviceUrls = cms.services.map((s) => ({
           path: `/services/${encodeURIComponent(s.slug)}`,
-          changefreq: "monthly",
-          priority: "0.9",
-          withImage: false,
+          lastmod: CONTENT_LASTMOD,
         }));
 
         const workUrls = cms.projects.map((p) => ({
           path: `/work/${encodeURIComponent(p.id)}`,
-          changefreq: "monthly",
-          priority: "0.75",
-          withImage: false,
+          lastmod: "2026-12-19",
         }));
 
         const journalUrls = cms.journalPosts.map((post) => ({
           path: `/journal/${encodeURIComponent(post.slug)}`,
-          changefreq: "monthly",
-          priority: "0.8",
-          withImage: false,
-          lastmod: post.publishedAt?.slice(0, 10) || today,
+          lastmod: post.publishedAt?.slice(0, 10) || CONTENT_LASTMOD,
         }));
 
         const allUrls = [...staticUrls, ...serviceUrls, ...workUrls, ...journalUrls];
 
         const entries = allUrls
           .map((item) => {
-            const loc = item.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${item.path}`;
-            const lastmod =
-              "lastmod" in item && typeof item.lastmod === "string" && item.lastmod
-                ? item.lastmod
-                : today;
-            const imageBlock = item.withImage
-              ? `\n    <image:image>\n      <image:loc>${SITE_URL}/og-image.jpg</image:loc>\n      <image:title>Ultimate Graphics — Signage, Printing, Branding &amp; Fabrication in Bengaluru</image:title>\n    </image:image>`
-              : "";
-            return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n    <changefreq>${item.changefreq}</changefreq>\n    <priority>${item.priority}</priority>${imageBlock}\n  </url>`;
+            const loc = item.path === "/" ? `${origin}/` : `${origin}${item.path}`;
+            return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${escapeXml(item.lastmod)}</lastmod>\n  </url>`;
           })
           .join("\n");
 
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"\n>\n${entries}\n</urlset>`;
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>`;
 
         return new Response(xml, {
           headers: {

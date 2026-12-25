@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { WorkShowcase } from "@/components/WorkShowcase";
 import { projects as defaultProjects } from "@/data/site-data";
 import { getPublicCmsFn } from "@/lib/admin-fns";
-import { SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbSchema, SITE_URL } from "@/lib/seo";
 
 function resolveOgImage(imagePath: string): string {
   if (!imagePath || imagePath.startsWith("data:")) {
@@ -40,6 +40,10 @@ export const Route = createFileRoute("/work/$id")({
       meta: [
         { title },
         { name: "description", content: description },
+        {
+          name: "robots",
+          content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Ultimate Graphics" },
         { property: "og:title", content: title },
@@ -59,5 +63,28 @@ export const Route = createFileRoute("/work/$id")({
 
 function WorkDetailPage() {
   const project = Route.useLoaderData();
-  return <WorkShowcase initialProjectId={project.id} />;
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Our Work", path: "/work" },
+    { name: project.title, path: `/work/${encodeURIComponent(project.id)}` },
+  ]);
+  const workSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: `${project.summary} Materials: ${project.materials}.`,
+    genre: project.category,
+    url: `${SITE_URL}/work/${encodeURIComponent(project.id)}`,
+    creator: { "@id": `${SITE_URL}/#localbusiness` },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([workSchema, breadcrumbSchema]) }}
+      />
+      <WorkShowcase initialProjectId={project.id} />
+    </>
+  );
 }

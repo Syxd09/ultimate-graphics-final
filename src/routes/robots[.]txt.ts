@@ -4,7 +4,16 @@ import { SITE_URL } from "@/lib/seo";
 export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        let origin = SITE_URL;
+        try {
+          const reqOrigin = new URL(request.url).origin;
+          if (reqOrigin.replace("://www.", "://") === SITE_URL.replace("://www.", "://")) {
+            origin = reqOrigin;
+          }
+        } catch {
+          // fallback to SITE_URL
+        }
         const body = `User-agent: Googlebot
 Allow: /
 Disallow: /admin
@@ -54,7 +63,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: ${SITE_URL}/sitemap.xml
+Sitemap: ${origin}/sitemap.xml
 `;
         return new Response(body, {
           headers: {
