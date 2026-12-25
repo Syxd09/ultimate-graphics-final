@@ -8,12 +8,12 @@ import { buildBreadcrumbSchema, buildFaqSchema, buildPageHead, SITE_URL } from "
 export const Route = createFileRoute("/services/")({
   head: () =>
     buildPageHead({
-      title: "Signage, ACP Cladding, LED Boards & Printing Services | Ultimate Graphics",
+      title: "LED Signage, Neon & RGB Backlit LED Boards, ACP Cladding | Ultimate Graphics",
       description:
-        "8 in-house signage & branding services in Bengaluru: LED sign boards, ACP cladding, metal fabrication, vehicle wraps, flex/vinyl printing, CNC & laser cutting, and hoardings.",
+        "In-house LED signage & branding in Bengaluru: neon LED signs, RGB & backlit LED boards, 3D channel letters, ACP cladding, metal fabrication, vehicle wraps, flex/vinyl printing & CNC laser cutting.",
       path: "/services",
       keywords:
-        "signage services Bengaluru, LED sign boards, ACP cladding elevation, metal sign fabrication, vehicle wraps, flex printing, vinyl printing, CNC laser signage",
+        "LED signage Bengaluru, LED sign boards, neon LED signs, RGB LED boards, backlit LED boards, halo lit channel letters, ACP cladding elevation, metal sign fabrication, vehicle wraps, flex printing, vinyl printing, CNC laser signage",
     }),
   component: ServicesPage,
 });

@@ -30,12 +30,13 @@ export interface ServiceSeoDetails {
 
 export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
   "signage-led-displays": {
-    seoTitle: "LED Sign Boards, Glow Signs & Illuminated Signage in Bengaluru | Ultimate Graphics",
+    seoTitle:
+      "LED Signage, Neon LED, RGB & Backlit LED Sign Boards in Bengaluru | Ultimate Graphics",
     seoDescription:
-      "Custom front-lit, halo-lit 3D channel letters, LED glow sign boards, ACP LED boards, and flex neon signage fabricated and installed in Bengaluru.",
+      "Custom LED signage, neon LED signs, RGB LED boards, backlit & halo-lit 3D channel letters, glow sign boards, and ACP LED boards fabricated and installed in Bengaluru.",
     keywords:
-      "LED sign board Bengaluru, glow sign board Bengaluru, 3D channel letters Bengaluru, ACP LED sign board, illuminated storefront signage, halo lit sign board, acrylic neon sign JP Nagar",
-    heroTag: "CHANNEL LETTERS · CABINET SIGNS · LED NEON",
+      "LED signage Bengaluru, LED sign board Bengaluru, neon LED signs Bengaluru, RGB LED board, backlit LED sign board, halo lit LED sign board, front lit 3D channel letters, glow sign board Bengaluru, ACP LED sign board, acrylic neon LED sign JP Nagar",
+    heroTag: "LED BOARDS · NEON LED · RGB & BACKLIT SIGNAGE",
     turnaround: "5 – 8 working days",
     durability: "IP67 waterproof LEDs · 2-year electrical warranty",
     idealFor: "Retail storefronts, clinics, restaurants, showrooms & corporate lobbies",
@@ -45,8 +46,8 @@ export const serviceSeoMap: Record<string, ServiceSeoDetails> = {
         body: "An illuminated sign has to look crisp in harsh afternoon sunlight and glow evenly after dark without hotspots. We fabricate 3D acrylic, stainless-steel, and aluminum channel letters paired with high-lumen IP67 LED modules and branded Mean Well or equivalent constant-voltage power supplies.",
       },
       {
-        heading: "Front-Lit, Back-Lit Halo & Flex Neon Options",
-        body: "Whether your brand calls for bold front-lit acrylic letters on an ACP fascia, warm architectural halo-lit stainless steel on a textured wall, or vibrant interior LED flex neon, our workshop handles routing, bending, wiring, and weather-sealed assembly in-house.",
+        heading: "Front-Lit, Back-Lit Halo, RGB & Neon LED Options",
+        body: "Whether your brand calls for bold front-lit acrylic letters on an ACP fascia, warm architectural halo-lit stainless steel, dynamic RGB color-changing LED boards, backlit lightboxes, or custom neon LED flex signs, our workshop handles routing, bending, wiring, and weather-sealed assembly in-house.",
       },
       {
         heading: "Structural Mounting & Clean Concealed Wiring",

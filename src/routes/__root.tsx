@@ -202,7 +202,11 @@ function buildLocalBusinessSchema(contact?: CmsData["contact"]) {
         ],
         knowsAbout: [
           "Signage",
+          "LED Signage",
           "LED Sign Boards",
+          "Neon LED Signs",
+          "RGB LED Boards",
+          "Backlit & Halo-Lit LED Boards",
           "ACP Cladding",
           "Metal Fabrication",
           "3D Channel Letters",

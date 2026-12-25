@@ -16,10 +16,11 @@ Ultimate Graphics is a full-service signage, printing, branding, and metal fabri
 ## Services & Capabilities in Detail
 
 ### 1. Signage & LED Displays (/services/signage-led-displays)
+- All types of custom LED signage and LED boards in Bengaluru
 - Front-lit 3D acrylic channel letters with aluminum or SS returns
-- Back-lit / halo-lit stainless steel (SS 304) brushed gold, rose gold, mirror, and matte black letters
+- Back-lit / halo-lit stainless steel (SS 304) brushed gold, rose gold, mirror, and matte black LED boards
+- RGB color-changing LED boards, backlit lightboxes, edge-lit reception signs, and custom neon LED flex signage
 - IP67 waterproof Samsung/Osram-grade SMD LED modules and MeanWell/waterproof SMPS drivers
-- Flex-face lightboxes, edge-lit reception signs, and LED neon flex signage
 - Ideal for retail storefronts, tech parks, restaurants, clinics, hospitals, showrooms, and corporate offices in Bengaluru
 
 ### 2. Custom Signage Fabrication & ACP Cladding (/services/custom-signage-fabrication)

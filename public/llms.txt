@@ -16,7 +16,7 @@
 
 ## Core Services
 - [All Services Overview](https://ultimategraphics.netlify.app/services): Complete signage, printing, branding, and fabrication catalog.
-- [Signage & LED Displays](https://ultimategraphics.netlify.app/services/signage-led-displays): 3D acrylic/SS channel letters, front-lit, halo-lit, edge-lit LED sign boards, and neon signage.
+- [Signage & LED Displays](https://ultimategraphics.netlify.app/services/signage-led-displays): All types of LED signage & LED boards — 3D acrylic/SS channel letters, front-lit, back-lit, halo-lit, edge-lit, RGB LED boards, and custom neon LED signage.
 - [Custom Signage Fabrication](https://ultimategraphics.netlify.app/services/custom-signage-fabrication): ACP cladding facades, structural MS/SS frames, pylons, wayfinding totems, and architectural sign systems.
 - [CNC & Laser-Cut Signage](https://ultimategraphics.netlify.app/services/cnc-laser-cut-signage): Precision CNC routing and fiber laser cutting on stainless steel, brass, aluminum, ACP, acrylic, and MDF.
 - [Vehicle Branding & Wraps](https://ultimategraphics.netlify.app/services/vehicle-branding-wraps): Commercial fleet wraps, delivery van branding, car/bus graphics, and UV-laminated cast vinyl lettering.

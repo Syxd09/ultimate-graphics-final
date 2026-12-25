@@ -18,12 +18,12 @@ import { buildFaqSchema, buildPageHead } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     buildPageHead({
-      title: "Ultimate Graphics Bengaluru | LED Sign Boards, ACP Cladding & Printing",
+      title: "Ultimate Graphics Bengaluru | LED Signage, Neon, RGB & Backlit LED Boards",
       description:
-        "Custom LED sign boards, ACP cladding, metal fabrication, 3D channel letters, vehicle branding, flex & vinyl printing in JP Nagar, Bengaluru. 12+ yrs experience. Call 080500 96486.",
+        "Custom LED signage, neon LED signs, RGB & backlit LED boards, 3D channel letters, ACP cladding, metal fabrication & vehicle branding in JP Nagar, Bengaluru. Call 080500 96486.",
       path: "/",
       keywords:
-        "signage Bengaluru, LED sign boards Bengaluru, ACP cladding Bengaluru, ACP sign board, metal fabrication signage, 3D channel letters, glow sign board, vehicle branding Bengaluru, flex printing, vinyl printing, frosted glass film, CNC routing, laser cut letters, billboard hoardings JP Nagar",
+        "LED signage Bengaluru, LED sign boards Bengaluru, neon LED signs Bengaluru, RGB LED boards, backlit LED sign board, halo lit LED letters, front lit LED signage, glow sign board, 3D channel letters, ACP cladding Bengaluru, ACP LED sign board, metal fabrication signage, vehicle branding Bengaluru, flex printing, vinyl printing, CNC routing, laser cut letters, JP Nagar",
     }),
   component: HomePage,
 });
